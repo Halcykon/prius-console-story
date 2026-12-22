@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prius console tray story</title>
+<meta name="description" content="3D printed trays, five weird prototypes, and measuring a deep console box with pennies and computer vision. Spin every version in 3D.">
+<meta property="og:type" content="article"><meta property="og:title" content="It took 15 versions to organize my Prius console"><meta property="og:description" content="3D printed trays, five weird prototypes, and measuring a deep console box with pennies and computer vision. Spin every version in 3D.">
+<meta property="og:url" content="https://halcykon.github.io/prius-console-story/"><meta property="og:image" content="https://halcykon.github.io/prius-console-story/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://halcykon.github.io/prius-console-story/">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1512);--ink:light-dark(#1d1715,#fbf3ec);--mut:light-dark(#5f5650,#c9bbb0);--line:light-dark(#ded7d1,#44362f);--field:light-dark(#f58a1f,#c4620d);--deep:light-dark(#0f5a63,#7fc9d2);--copper:#b4623a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;font-weight:800;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(25px,2.8vw,32px);line-height:1.1;font-weight:800;margin:4px 0 12px;text-wrap:balance}
+p{margin:0 0 14px;max-width:62ch}
+section{padding:0 max(4vw,20px);min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding-block:48px}
+time{font-weight:700;color:var(--deep);font-size:15px}
+b{font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+button{font:500 16px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.say{min-height:5.2em}
+#stage{position:sticky;top:0;height:100vh;background:var(--field);overflow:hidden}
+#stage canvas{position:absolute;inset:0;display:block;touch-action:pan-y;cursor:grab}
+#cap{position:absolute;left:20px;top:16px;right:20px;margin:0;color:#1d1715;font-weight:800;font-size:22px;line-height:1.15;pointer-events:none}
+#cap small{display:block;font-weight:500;font-size:15px;margin-top:3px}
+.lb{position:absolute;left:0;top:0;pointer-events:none;background:#1d1715;color:#fff;font-size:14px;font-weight:500;padding:1px 8px;border-radius:3px;white-space:nowrap}
+#lift{position:absolute;left:20px;bottom:18px;width:min(320px,calc(100% - 40px));display:flex;align-items:center;gap:12px;color:#1d1715;font-weight:700;min-height:44px}
+input[type=range]{flex:1;height:44px;accent-color:#1d1715;margin:0}
+#gap input{width:100%;accent-color:var(--copper)}
+#gap{border-block:2px solid var(--ink);padding:14px 0 10px;margin:8px 0 18px}
+#gap output{display:block;font-weight:800;font-size:28px;line-height:1.15;margin:8px 0 2px}
+#gap svg{width:100%;display:block;height:auto}
+#gap label{font-weight:700;font-size:15px}
+figure{margin:6px 0 16px}img{width:100%;display:block;border-radius:4px}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.wide{padding:clamp(40px,6vw,80px) max(5vw,20px);max-width:1240px;margin:auto}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;margin:18px 0 8px}
+.bars i{position:relative;display:flex;align-items:center;height:40px;background:var(--line);font-style:normal;font-weight:700;padding-left:10px;white-space:nowrap}
+.bars i.on{background:var(--field);color:#1d1715}
+.bars i s{position:absolute;inset:0 0 0 auto;text-decoration:none;background:repeating-linear-gradient(135deg,var(--field) 0 3px,var(--line) 3px 10px);border:2px solid var(--field)}
+.bars i u{position:relative;text-decoration:none;background:var(--bg);color:var(--ink);padding:0 7px;margin-left:auto;margin-right:8px;border-radius:3px}
+.note{color:var(--mut);font-size:15px}ul{padding-left:20px;margin:0;max-width:75ch}li{margin-bottom:9px}
+dl{margin:4px 0 14px}dl div{display:grid;gap:14px;padding:11px 0;border-top:1.5px solid var(--line)}dt{font-weight:800;font-size:22px;line-height:1.2;white-space:nowrap}dd{margin:0;font-size:16px;line-height:1.45}dl div{grid-template-columns:132px minmax(0,1fr)}
+blockquote{margin:2px 0 16px;align-self:flex-start;max-width:46ch;background:light-dark(#efe8e2,#35281f);border-radius:14px 14px 14px 3px;padding:10px 15px;line-height:1.4}
+@media(max-width:760px){main{display:flex;flex-direction:column}#stage{order:-1;height:44vh;min-height:300px;z-index:2}section{min-height:0;padding-block:36px}section:last-child{padding-bottom:60px}#cap{font-size:18px;left:16px;top:12px}#cap small{font-size:14px}#lift{left:16px;bottom:6px}.say{min-height:0}}
+</style></head><body>
+<main><div id="text">
+<section data-k="now"><h1>It took 15 versions to organize my Prius console</h1>
+<p>This is the armrest bin in my 2018 Prius. I keep sunglasses, credit cards, pens, a power bank, chargers, mints and hand sanitizer in there, and I wanted a spot for all of it.</p>
+<p>I have a Bambu P2S and used Claude to make the models. It ended up being a well and a tray insert, and we measured a lot of it with pennies and a phone camera. Scroll to see the other versions. You can spin the model, and the bubbles are roughly what I asked Claude along the way.</p></section>
+
+<section data-k="v1"><time>December 14</time><h2>Three stacked trays</h2>
+<p>I started with NorMakes’ trays from Printables. Claude split each layer into two halves that slide together, so there’s no glue, and added finger grips.</p>
+<p>I printed L1, the bottom one.</p>
+<blockquote>L1 fits perfectly, but the compartments don’t work for what I keep in here, like sunglasses, a power bank and a hand sanitizer bottle.</blockquote></section>
+
+<section data-k="v2b"><time>December 14 and 15</time><h2>Adding a well</h2>
+<p>I like seeing most of my stuff at a glance, so the front became a tall well for sunglasses and bottles.</p>
+<blockquote>Don’t raise the floor of the well for shorter things. That’s wasted space. I want to use all of the box and still keep everything organized and easy to grab.</blockquote>
+<p>To save filament, I dropped L1 and had L2 sit on a ledge and a small frame. Then I realized that would just make the lowest level unstable and rattle, so I changed my mind.</p>
+<p>The diamond pattern in the walls saves filament too, and that stayed.</p></section>
+
+<section data-k="v10"><time>December 17</time><h2>L1 comes back</h2>
+<p>L1 was always fine, so v10 has it again, under L2 and L3, with the well in front.</p>
+<p>The problem was higher up. The box gets wider toward the top and the trays didn’t, and there was still room above them. So all three layers went to 48 mm.</p>
+<p>I also asked for a test strip as tall as the stack, so I could check the size without printing everything.</p></section>
+
+<section data-k="p1"><time>December 17</time><h2>Weird ones</h2>
+<blockquote>List the 10 most common ways people design console organizers, then ignore all of them. Build 5 rough prototypes that look nothing like those or each other, so I can borrow from the weird ones.</blockquote>
+<p>I particularly like the drum and the bookshelf. I thought they were very creative.</p>
+<div class="opts" id="protos"></div><p class="say" id="psay" aria-live="polite"></p></section>
+
+<section data-k="v11"><time>December 21</time><h2>Locking the trays to the well</h2>
+<p>I wanted L1, L2 and L3 to connect to the well so the whole thing stays put.</p>
+<blockquote>If the trays lock into the well, L2 and L3 will be hard to take out. I want them snug so nothing rattles, but I still want to lift them out easily to get to what’s underneath.</blockquote>
+<div class="opts" id="joints"></div><p class="say" id="jsay" aria-live="polite"></p></section>
+
+<section data-k="strip"><time>December 21</time><h2>Measuring it with coins</h2>
+<p>This is the most fascinating part. I had a hard time measuring the inside, because it’s deep and the walls lean out.</p>
+<blockquote>The console is a deep box and it’s hard to measure the inside. What are other ways to get an accurate number down there? Be creative. I want it accurate to 0.01 mm.</blockquote>
+<p>What we ended up using was a printed strip, some pennies and my phone camera. The strip is exactly 106 mm wide and a penny is 1.52 mm thick, so both work as rulers.</p>
+<p>I pushed the strip against one wall, stacked pennies in the gap on the other side, and took a photo. Claude used computer vision to find the strip and the walls. Since it knew the real size of the strip, it could work out the gap at every bar from one picture.</p>
+<figure><div class="opts"><button id="m-on" aria-pressed="true">What Claude measured</button><button id="m-off" aria-pressed="false">Just the photo</button></div>
+<div style="position:relative"><img src="first-strip.jpg" width="1200" height="868" style="height:auto" alt="Orange test strip against the front wall of the black console box, with a stack of pennies filling the gap at the bottom left">
+<svg id="marks" viewBox="0 0 1200 868" role="img" aria-label="Measurements drawn on the photo: each bar is 106 mm, the gap is 10.3 mm at 96 mm up, 7.1 mm at 48 mm up, and three pennies at the floor" style="position:absolute;inset:0;width:100%;height:100%"></svg></div>
+<figcaption>The first strip. The bars are the ruler. Blue is the gap between the strip and the wall, and it gets bigger as the box gets wider.</figcaption></figure>
+<p>The pennies were a good check. From the photo alone, the gap at the floor came out to 4.0 mm. Three pennies is 4.6 mm.</p>
+<p>We did the same thing for the height. I took photos of the strip standing under the factory tray, and Claude figured out where the camera was to estimate how much room was left. That’s how we got to 155 mm.</p>
+<div id="gap"><div class="opts"><button id="g-old" aria-pressed="true">First trays</button><button id="g-new" aria-pressed="false">v14</button></div>
+<svg id="gs" viewBox="0 0 440 210" role="img" aria-label="Cross-section of the box with a tray inside, and the gap beside it filled with pennies"></svg>
+<output id="go" for="gz"></output><p id="gt" style="margin:0 0 6px"></p>
+<label for="gz">Height above the floor</label><input id="gz" type="range" min="0" max="150" value="0"></div>
+<p>Drag the slider to see the gap at each height. To check all of it, I printed a second strip, with each bar as wide as we thought the box was at that height.</p>
+<figure><img src="strip-in-box.jpg" alt="Second orange strip standing in the console box, with every crossbar touching both side walls"><figcaption>Second strip. I don’t think we got to 0.01 mm, but it fits perfectly.</figcaption></figure></section>
+
+<section data-k="box"><time>December 21</time><h2>It’s not really a box</h2>
+<p>Once we had the numbers, the shape was more interesting than I expected.</p>
+<dl><div><dt>1.8°</dt><dd>How much each side wall leans out. You can barely see it, but the box is 10 mm wider by the top of the trays.</dd></div>
+<div><dt>About 20°</dt><dd>How much the back wall slopes. It stops about 124 mm up, then goes straight. The box is 44 mm longer there than at the floor.</dd></div>
+<div><dt>0.7 liters</dt><dd>The space you’d lose with straight-sided trays that fit the floor. That’s the see-through part in the model.</dd></div>
+<div><dt>About 6 mm</dt><dd>What’s left between the top of the trays and the factory tray, going by the photos.</dd></div></dl>
+<p>The back slope comes from the PriusChat post. My photo of the back shows the bend at about the same height.</p></section>
+
+<section data-k="v14short"><time>December 21</time><h2>Wait, why is L1 so short?</h2>
+<p>v14 is 155 mm tall and follows the angle of the walls. Then I looked at it in 3D and L1 stopped way before the back.</p>
+<blockquote>Why is L1 so short in the 3D view? The one I printed goes all the way to the back and fits the slope perfectly. Is there a mistake here?</blockquote>
+<p>There was. Claude only used the front half of my L1. It had checked that nothing overlapped, but not that there was a big empty space back there. So it made a new L1.</p>
+<div class="opts" id="fix"></div></section>
+
+<section data-k="v15"><time>December 21</time><h2>Starting completely fresh</h2>
+<p>I asked Claude how it would design this if we started over, for the three things I use most: sunglasses, credit cards and pens.</p>
+<p>That was v15. It swaps the factory tray for a printed one that slides, with two bins under it. Try the slider.</p>
+<p>I didn’t like it. It felt like it was basically a deeper tray. The front and rear bins didn’t add much to the organization and could just be empty space. So I never printed it, and asked what it would look like if I kept the factory tray.</p></section>
+
+<section data-k="now"><time>December 22</time><h2>Back to the well</h2>
+<blockquote>Let’s go back to the v14 design, with the well and the trays, and add an insert for the factory tray.</blockquote>
+<p>The factory tray stays and gets an insert for cards and pens. The v14 well goes in front for sunglasses and a bottle. L1, L2 and L3 still fit behind it if I want them.</p>
+<figure><img style="max-height:300px;object-fit:cover" src="strip-in-tray.jpg" alt="Orange test strip lying in the black factory tray"><figcaption>I used the first strip to size the insert too. One penny fit lengthwise, none on the side.</figcaption></figure>
+<p>I haven’t tried the well or the insert in the car yet.</p></section>
+</div>
+<div id="stage"><p id="cap" aria-live="polite"></p><label id="lift"><span>Lift apart</span><input id="t" type="range" min="0" max="100" value="0"></label></div></main>
+
+<div class="wide"><h2>How much filament</h2>
+<div class="bars" id="bars"></div>
+<p class="note">These are estimates from the 3D models, in PETG. The well and insert are only 165 g because they’re not a full set. If I add L1, L2 and L3, it’s 623 g, which is the most of any version here. The first version isn’t on the chart because its L3 was modeled almost solid.</p>
+<h2 style="margin-top:56px">Where the measurements came from</h2>
+<ul>
+<li><a href="https://www.printables.com/model/251780-4th-gen-prius-center-console-trays">4th Gen Prius Center Console Trays</a> by NorMakes on Printables. This is what I started from. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li><a href="https://priuschat.com/threads/gen-4-prius-center-console-vault-or-safe.199285/">Gen 4 Prius center console vault or safe</a> on PriusChat. Someone fit a cardboard box in theirs. The box length and the slope at the back come from that thread.</li>
+<li><a href="https://makerworld.com/en/models/708102-prius-prime-console-tray">Prius Prime console tray</a> on MakerWorld. I checked my numbers against the tray files from there. One has a 127 × 165 mm rim, same as what I traced from my factory tray. Another helped me double check the width near the top.</li>
+<li>My own car, two test strips and some pennies for the width, the height and the inside of the factory tray.</li></ul></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="models.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CAP={now:['Well and tray insert','What I ended up with'],v1:['v1','Three layers, each in two halves'],v2b:['2b','Well, L2, L3 and a frame'],v10:['v10','Three 48 mm layers and a well'],
+p1:['The drum','Prototype'],p2:['The bookshelf','Prototype'],p3:['The amphitheater','Prototype'],p4:['The peg forest','Prototype'],p5:['The gondolas','Prototype'],
+v11:['v11','Slots all the way up'],v12:['v12','Wide channels'],v13:['v13','Snug, then loose'],strip:['Second test strip','155 mm tall, as wide as the box'],
+v14short:['v14','With the short L1'],v14:['v14','With the new L1'],v15:['v15','Sliding tray over two bins'],box:['The inside of the console','Solid: straight sides. See-through: what’s really there']};
+const PROTO=[['p1','Drum','You roll the section you want up to the opening. You’d only see about a quarter of your stuff at a time.'],['p2','Bookshelf','Tall slabs that stand up like books. You pull out the one you need. They might get stuck against the walls.'],['p3','Amphitheater','Every item gets its own pocket, cut to the right depth. Things have to be close to the size it was made for.'],['p4','Peg forest','A pegboard with posts you can move around. Stuff could slide when you brake.'],['p5','Gondolas','Bins that hang from rails, with the floor open. They’d probably swing while driving.']];
+const JOINT=[['v11','v11','The trays slide in slots that go all the way up. If you lift one end first, it tilts and can jam.'],['v12','v12','Wide channels, so L2 and L3 come out easily. But now they can rattle.'],['v13','v13','Snug when it’s all the way down, loose after you lift it about 10 mm. v14 uses this one. I haven’t test printed the joints yet.']];
+const FIX=[['v14short','Short L1'],['v14','New L1']];
+const BARS=[['2b',408],['v10',508],['v14',577],['v15',451],['Well and insert',165],['…plus L1, L2, L3',623,165]];
+$('bars').innerHTML=BARS.map(([n,g,own])=>`<span>${n}</span><i class="${n[0]=='W'||own?'on':''}" style="width:${g/6.23}%">${own?`<s style="width:${100-own/g*100}%"></s><u>${g} g</u>`:g+' g'}</i>`).join('');
+
+/* 3D stage */
+let show=()=>{},cur='';
+const chips=(id,list,say)=>{const el=$(id);el.innerHTML=list.map(([k,n])=>`<button id="b-${id}-${k}" data-k="${k}">${n}</button>`).join('');
+ const pick=k=>{el.closest('section').dataset.k=k;for(const b of el.children)b.setAttribute('aria-pressed',b.dataset.k==k);if(say)$(say).textContent=list.find(x=>x[0]==k)[2]};
+ el.onclick=e=>{const k=e.target.dataset.k;if(k){pick(k);show(k)}};pick(list[0][0])};
+chips('protos',PROTO,'psay');chips('joints',JOINT,'jsay');chips('fix',FIX);
+
+/* measurements on the photo */
+const lab=(x,y,t,c='#fff')=>`<text x="${x}" y="${y}" font-size="40" font-weight="800" fill="${c}" stroke="#1d1715" stroke-width="10" paint-order="stroke">${t}</text>`,
+ dim=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1}L${x2} ${y2}M${x1} ${y1-20}v40M${x2} ${y2-20}v40" stroke="${c}" stroke-width="7" fill="none"/>`;
+$('marks').innerHTML=dim(210,150,948,202,'#fff')+lab(690,150,'106 mm')+dim(138,193,208,193,'#5fe0ee')+lab(136,268,'10.3 mm gap','#5fe0ee')
+ +dim(187,490,935,548,'#fff')+lab(690,496,'106 mm')+dim(133,533,185,533,'#5fe0ee')+lab(131,612,'7.1 mm gap','#5fe0ee')+`<circle cx="118" cy="825" r="62" fill="none" stroke="#5fe0ee" stroke-width="7"/>`+lab(200,812,'3 pennies','#5fe0ee');
+$('m-on').onclick=$('m-off').onclick=e=>{const on=e.target.id=='m-on';$('marks').style.display=on?'':'none';$('m-on').setAttribute('aria-pressed',on);$('m-off').setAttribute('aria-pressed',!on)};
+
+/* gap in pennies */
+const boxW=z=>110.2+.0644*z,PEN=1.52;let neu=false;
+const gap=()=>{const z=+$('gz').value,g=neu?1.5:boxW(z)-106,n=g/PEN,s=1.2,yb=196,X=100,h=neu?155:144,
+ y=q=>yb-q*s,poly=(w0,w1,h,o)=>`${X-boxW(0)/2*s+o},${y(0)} ${X-boxW(0)/2*s+o+w0*s},${y(0)} ${X-boxW(h)/2*s+o+w1*s},${y(h)} ${X-boxW(h)/2*s+o},${y(h)}`;
+ const x1=X-boxW(z)/2*s+(boxW(z)-g)*s,x2=X+boxW(z)/2*s,k=14;
+ let p='';for(let i=0;i<n-.02;i++){const w=Math.min(1,n-i)*PEN*k;p+=`<rect x="${225+i*PEN*k}" y="52" width="${Math.max(w-2,1)}" height="104" rx="2" fill="var(--copper)" opacity="${w<PEN*k-.5?.45:1}"/>`}
+ $('gs').innerHTML=`<polygon points="${poly(boxW(0),boxW(160),160,0)}" fill="none" stroke="var(--ink)" stroke-width="3"/><polygon points="${neu?poly(boxW(0)-1.5,boxW(h)-1.5,h,0):`${X-boxW(0)/2*s},${y(0)} ${X-boxW(0)/2*s+106*s},${y(0)} ${X-boxW(0)/2*s+106*s},${y(h)} ${X-boxW(0)/2*s},${y(h)}`}" fill="var(--field)"/>
+ <line x1="${(x1+x2)/2}" y1="${y(z)}" x2="222" y2="104" stroke="var(--copper)" stroke-width="2"/><circle cx="${(x1+x2)/2}" cy="${y(z)}" r="7" fill="var(--copper)"/><line x1="222" x2="222" y1="40" y2="168" stroke="var(--field)" stroke-width="5"/><line x1="${226+g*k}" x2="${226+g*k}" y1="40" y2="168" stroke="var(--ink)" stroke-width="3"/>${p}`;
+ $('go').textContent=neu?'About 1 penny':`About ${n.toFixed(0)} pennies`;
+ $('gt').textContent=`${g.toFixed(1)} mm gap at ${z} mm up. ${neu?'v14 follows the walls, so it stays the same.':'The first trays had straight sides.'}`};
+$('gz').oninput=gap;$('g-old').onclick=$('g-new').onclick=e=>{neu=e.target.id=='g-new';$('g-old').setAttribute('aria-pressed',!neu);$('g-new').setAttribute('aria-pressed',neu);gap()};gap();
+
+try{
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),stage=$('stage'),r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(r.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,10,6000);cam.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableZoom=false;ctl.enablePan=false;r.domElement.style.touchAction='pan-y';
+scene.add(new THREE.HemisphereLight(0xffffff,0x9a8f86,.72));
+for(const[x,y,z,i]of[[-300,-500,700,.45],[700,300,300,.22]]){const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l)}
+const lenX=z=>341.3+.359*Math.min(z,123.8),pts=[],ring=z=>[[100,53-boxW(z)/2],[lenX(z),53-boxW(z)/2],[lenX(z),53+boxW(z)/2],[100,53+boxW(z)/2]].map(([x,y])=>V(x,y,z)),lv=[0,123.8,178].map(ring);
+for(const q of[lv[0],lv[2]])for(let i=0;i<4;i++)pts.push(q[i],q[(i+1)%4]);
+for(let j=0;j<2;j++)for(let i=0;i<4;i++)pts.push(lv[j][i],lv[j+1][i]);
+scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x1d1715})));
+const buf=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,UP={L1:.45,L2:1.05,L3:1.65,'Factory tray':.5,Insert:1.1,Frame:0},made={};
+const make=k=>made[k]??=(()=>{const g=new THREE.Group();for(const d of MODELS[k]){let q=new THREE.BufferGeometry();
+ q.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(new Int16Array(buf(d.v)),x=>x/20),3));q.setIndex(new THREE.BufferAttribute(new Uint16Array(buf(d.f)),1));
+ q=q.toNonIndexed();q.computeVertexNormals();q.computeBoundingBox();const o=new THREE.Group();
+ o.add(new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:d.c,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));
+ o.add(new THREE.LineSegments(new THREE.EdgesGeometry(q,35),new THREE.LineBasicMaterial({color:d.c=='#24211f'?0x8d8a86:0x1d1715,transparent:true,opacity:.45})));
+ o.userData={n:d.n,c:q.boundingBox.getCenter(V(0,0,0)),b:q.boundingBox};g.add(o)}scene.add(g);return g})();
+{const g=new THREE.Group(),part=(n,rs,c,op,top)=>{const v=[],q=(a,b,c,d)=>v.push(a,b,c,a,c,d);
+ for(let j=0;j<rs.length-1;j++)for(let i=0;i<4;i++)q(rs[j][i],rs[j][(i+1)%4],rs[j+1][(i+1)%4],rs[j+1][i]);if(top)q(...rs[rs.length-1]);q(...rs[0]);
+ const m=new THREE.BufferGeometry().setFromPoints(v);m.computeVertexNormals();m.computeBoundingBox();const o=new THREE.Group();
+ o.add(new THREE.Mesh(m,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,transparent:op<1,opacity:op,depthWrite:op==1})),new THREE.LineSegments(new THREE.EdgesGeometry(m,5),new THREE.LineBasicMaterial({color:0x1d1715})));
+ o.userData={n,c:m.boundingBox.getCenter(V(0,0,0)),b:m.boundingBox};g.add(o)},f=ring(0).map(p=>V(p.x==100?101:p.x-.5,p.y+(p.y<53?.5:-.5),.5));
+ part('Straight sides',[f,f.map(p=>V(p.x,p.y,155))],'#0f5a63',1,true);part('Real shape',[0,123.8,155].map(ring),'#ffffff',.42,false);scene.add(g);g.visible=false;made.box=g}
+const labels=[0,1,2,3,4,5].map(()=>{const l=document.createElement('span');l.className='lb';l.hidden=true;stage.append(l);return l});
+let t0=0,dirty=true,rest=false;
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h);cam.aspect=w/h;fit()};
+const fit=()=>{const lift=cur=='v15'?0:+$('t').value/100,c=V(243,53,80+lift*45),d=V(-.62,-.95,.72).normalize(),need=Math.max(350/cam.aspect*1.02,320)+lift*150;cam.position.copy(c).addScaledVector(d,need/2/Math.tan(14*Math.PI/180)+90);ctl.target.copy(c);cam.updateProjectionMatrix();ctl.update();dirty=true};
+show=k=>{if(k==cur)return;if((k=='v15')!=(cur=='v15'))$('t').value=0;cur=k;$('lift').firstElementChild.textContent=k=='v15'?'Slide the tray':'Lift apart';fit();$('cap').innerHTML=`${CAP[k][0]}<small>${CAP[k][1]}</small>`;$('lift').hidden=/^p|strip|box/.test(k);$('lift').style.display=$('lift').hidden?'none':'';make(k);for(const q in made)made[q].visible=q==k;t0=still?-1e9:performance.now();dirty=true;rest=false};
+$('t').oninput=fit;ctl.addEventListener('change',()=>dirty=true);
+const draw=now=>{requestAnimationFrame(draw);const a=(now-t0)/650;if(!dirty&&rest)return;dirty=false;rest=a>1.7;const g=made[cur];if(!g)return;const v15=cur=='v15',sl=+$('t').value/100,lift=$('lift').hidden||v15?0:sl;
+ g.children.forEach((o,i)=>{const e=Math.min(1,Math.max(0,a-i*.12)),q=(1-e)**3;o.position.x=v15&&!/bin/.test(o.userData.n)?120*sl:0;o.position.z=(UP[o.userData.n]||0)*lift*110+q*90});
+ r.render(scene,cam);
+ labels.forEach((l,i)=>{const o=g.children[i],n=o?.userData.n;l.hidden=!n;if(!n)return;l.textContent=n;const b=o.userData.b,p=V(n=='Real shape'?b.max.x-14:n=='Pens'?b.max.x:n=='Cards'?b.min.x+12:o.userData.c.x,n=='Insert'?b.max.y-20:/^(Sung|Card|Pen)/.test(n)?o.userData.c.y:b.min.y,/^(Ins|Sung|Card|Pen)/.test(n)?b.max.z:o.userData.c.z).add(o.position).project(cam);l.style.transform=`translate(${(p.x+1)/2*stage.clientWidth}px,${(1-p.y)/2*stage.clientHeight}px) translate(-50%,-50%)`})};
+new ResizeObserver(size).observe(stage);
+const secs=[...document.querySelectorAll('section')],near=()=>{const m=innerWidth<=760?innerHeight*.66:innerHeight*.5;show((secs.find(s=>{const b=s.getBoundingClientRect();return b.bottom>m})||secs[secs.length-1]).dataset.k)};
+addEventListener('scroll',near,{passive:true});addEventListener('resize',near);near();requestAnimationFrame(draw);
+}catch(e){console.error(e);$('cap').textContent='The 3D view needs WebGL, which this browser has turned off. You can still read the rest.';$('lift').hidden=true}
+}
+</script></body></html>

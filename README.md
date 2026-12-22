@@ -1,0 +1,13 @@
+# It took 15 versions to organize my Prius console
+
+An interactive page about designing 3D printed trays for the armrest console of a 2018 Prius.
+
+**See it here: https://halcykon.github.io/prius-console-story/**
+
+`index.html` is the page and `models.js` holds the 3D models. There is no build step.
+
+## Credit
+
+The trays started as a remix of [4th Gen Prius Center Console Trays](https://www.printables.com/model/251780-4th-gen-prius-center-console-trays) by NorMakes, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: split into halves with sliding joints, finger grips, a front well, mesh walls, new sizes and new trays.
+
+The other measurement sources are listed at the bottom of the page.
