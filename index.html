@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI, three pennies and a Prius</title>
+<title>3 pennies in a Prius</title>
 <meta name="description" content="The storage box under my car’s armrest was a jumbled mess, so I co-designed 3D printed trays for it with Claude, and measured it with pennies and a photo.">
-<meta property="og:type" content="article"><meta property="og:title" content="AI, three pennies and a Prius"><meta property="og:description" content="The storage box under my car’s armrest was a jumbled mess, so I co-designed 3D printed trays for it with Claude, and measured it with pennies and a photo.">
+<meta property="og:type" content="article"><meta property="og:title" content="3 pennies in a Prius"><meta property="og:description" content="The storage box under my car’s armrest was a jumbled mess, so I co-designed 3D printed trays for it with Claude, and measured it with pennies and a photo.">
 <meta property="og:url" content="https://halcykon.github.io/prius-console-story/"><meta property="og:image" content="https://halcykon.github.io/prius-console-story/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://halcykon.github.io/prius-console-story/">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -37,11 +37,11 @@ figure{margin:6px 0 16px}img{width:100%;display:block;border-radius:4px}
 .at{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center}.at svg{width:100%;display:block}.at figcaption{margin:0}
 figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 .wide{padding:clamp(40px,6vw,80px) max(5vw,20px);max-width:1240px;margin:auto}
-.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;margin:18px 0 8px}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 16px;align-items:center;margin:18px 0 8px}
 .bars i{position:relative;display:flex;align-items:center;height:40px;background:var(--line);font-style:normal;font-weight:700;padding-left:10px;white-space:nowrap}
 .bars i.on{background:var(--field);color:#1d1715}
 .bars i s{position:absolute;inset:0 0 0 auto;text-decoration:none;background:repeating-linear-gradient(135deg,var(--field) 0 3px,var(--line) 3px 10px);border:2px solid var(--field)}
-.bars i u{position:relative;text-decoration:none;background:var(--bg);color:var(--ink);padding:0 7px;margin-left:auto;margin-right:8px;border-radius:3px}
+.bars b{white-space:nowrap}
 .note{color:var(--mut);font-size:15px}ul{padding-left:20px;margin:0;max-width:75ch}li{margin-bottom:9px}
 dl{margin:4px 0 14px}dl div{display:grid;gap:14px;padding:11px 0;border-top:1.5px solid var(--line)}dt{font-weight:800;font-size:22px;line-height:1.2;white-space:nowrap}dd{margin:0;font-size:16px;line-height:1.45}dl div{grid-template-columns:132px minmax(0,1fr)}
 html{scroll-behavior:smooth}
@@ -73,7 +73,7 @@ section .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.tag
 .ask summary{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:14px;align-items:center;min-height:48px;padding:10px 0;font-size:18px;line-height:1.35;font-weight:700;cursor:pointer;list-style:none}.ask summary::-webkit-details-marker{display:none}
 .ask summary::after{content:"+";font-size:26px;line-height:1;font-weight:500;text-align:center;color:var(--deep);transition:transform .25s}.ask details[open] summary::after{transform:rotate(45deg)}.ask p{margin:0 36px 16px 0}
 .ask details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}.ask details[open]::details-content{height:auto}
-section .tl{list-style:none;padding:0;margin:8px 0 0;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}.tl li{margin:0}.tl a{display:block;text-decoration:none;font-size:14px;line-height:1.3}.tl a:hover b{text-decoration:underline}.tl img{height:auto;margin-bottom:8px}.tl b{display:block;font-size:15px}.tl li:last-child img{outline:4px solid var(--ink);outline-offset:-4px}
+section .tl{list-style:none;padding:0;margin:8px 0 0;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}.tl li{margin:0}.tl button{display:block;width:100%;text-align:left;border:0;padding:0;background:none;color:inherit;font-size:14px;line-height:1.3}.tl button:hover b{text-decoration:underline}.tl img{height:auto;margin-bottom:8px}.tl b{display:block;font-size:15px}.tl [aria-pressed=true] img{outline:4px solid var(--ink);outline-offset:-4px}
 #protos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#protos button{display:flex;flex-direction:column;align-items:center;padding:0 0 6px;overflow:hidden;font-size:13px;line-height:1.25}#protos img{height:auto;border-radius:0;margin-bottom:6px;pointer-events:none}#protos small{display:block;font-size:12px;font-weight:700;pointer-events:none}
 .qa{margin-top:26px}.qa>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px clamp(28px,5vw,72px);padding:24px 0 14px;border-top:1.5px solid var(--line)}.qa .take{margin-bottom:6px;max-width:none}.qa svg{display:block;width:100%;max-width:440px;margin:8px 0 14px}#questions{padding-bottom:0}
 #files{margin-top:72px;scroll-margin-top:84px}.dl{list-style:none;padding:0;margin:20px 0 18px;max-width:none}.dl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1.2fr);gap:4px 24px;align-items:baseline;margin:0;padding:11px 0;border-top:1.5px solid var(--line)}.dl a{font-weight:700;font-size:18px}
@@ -103,7 +103,7 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 </style></head><body>
 <nav id="menu" aria-label="Parts of the story"><a href="#top">Summary</a><a href="#first">First tries</a><a href="#explore">Exploring</a><a href="#measure">Measuring</a><a href="#final">Final design</a><a href="#questions">Questions</a><a href="#learned">What I learned</a><a href="#files">Download</a></nav>
 <main><div id="text">
-<section data-k="now" id="top"><h1>AI, three pennies and a Prius</h1>
+<section data-k="now" id="top"><h1>3 pennies in a Prius</h1>
 <p class="sub">I co-designed 3D printed trays with Claude for the storage box under my car’s armrest, and measured it with pennies and a photo.</p>
 <dl class="sum"><div><dt>Problem</dt><dd>The box is deep and everything gets thrown in. It’s a jumbled mess and I have to dig for what I need.</dd></div>
 <div><dt>My role</dt><dd>I decided what it had to do, printed and measured in the car, and picked what to keep. Claude made the models and did the math.</dd></div>
@@ -122,8 +122,9 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <details><summary>How do I maximize the space?</summary><p>The box is deep and the walls aren’t straight. How do I use the corners and the height without making things harder to reach?</p></details>
 <details><summary>How do I save on filament?</summary><p>Every wall and extra tray uses more plastic. What can I leave out and still have it be sturdy and not rattle?</p></details></section>
 
-<section class="line" data-k="now"><h2>How it changed</h2>
-<ol class="tl"><li><a href="#first"><img src="thumb-v1.webp" width="480" height="360" alt="" loading="lazy"><b>v1</b>Three stacked trays</a></li><li><a href="#s2"><img src="thumb-v2b.webp" width="480" height="360" alt="" loading="lazy"><b>2b</b>A well in front</a></li><li><a href="#s3"><img src="thumb-v10.webp" width="480" height="360" alt="" loading="lazy"><b>v10</b>L1 comes back</a></li><li><a href="#s5"><img src="thumb-v11.webp" width="480" height="360" alt="" loading="lazy"><b>v11</b>Trays lock to the well</a></li><li><a href="#final"><img src="thumb-v14.webp" width="480" height="360" alt="" loading="lazy"><b>v14</b>Follows the walls</a></li><li><a href="#s9"><img src="thumb-v15.webp" width="480" height="360" alt="" loading="lazy"><b>v15</b>Starting over</a></li><li><a href="#s10"><img src="thumb-now.webp" width="480" height="360" alt="" loading="lazy"><b>Final design</b>Well, trays and insert</a></li></ol></section>
+<section class="line" data-k="now" id="changed"><h2>How it changed</h2>
+<p>Tap one to see it in 3D.</p>
+<ol class="tl"><li><button data-k="v1" aria-pressed="false"><img src="thumb-v1.webp" width="480" height="360" alt="" loading="lazy"><b>v1</b>Three stacked trays</button></li><li><button data-k="v2b" aria-pressed="false"><img src="thumb-v2b.webp" width="480" height="360" alt="" loading="lazy"><b>2b</b>A well in front</button></li><li><button data-k="v10" aria-pressed="false"><img src="thumb-v10.webp" width="480" height="360" alt="" loading="lazy"><b>v10</b>L1 comes back</button></li><li><button data-k="v11" aria-pressed="false"><img src="thumb-v11.webp" width="480" height="360" alt="" loading="lazy"><b>v11</b>Trays lock to the well</button></li><li><button data-k="v14" aria-pressed="false"><img src="thumb-v14.webp" width="480" height="360" alt="" loading="lazy"><b>v14</b>Follows the walls</button></li><li><button data-k="v15" aria-pressed="false"><img src="thumb-v15.webp" width="480" height="360" alt="" loading="lazy"><b>v15</b>Starting over</button></li><li><button data-k="now" aria-pressed="true"><img src="thumb-now.webp" width="480" height="360" alt="" loading="lazy"><b>Final design</b>Well, trays and insert</button></li></ol></section>
 
 <section data-k="v1" id="first"><div class="phase"><h2>First tries</h2><p>Start from something that exists, print a piece, and see what’s wrong with it.</p></div>
 <span class="step">Step 1</span><h3>Three stacked trays</h3>
@@ -234,7 +235,7 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <div id="q3"><h3>How does the height of each tray limit what I can put in it?</h3><div><p class="take">About 50 mm is good for small, flat things. Tall things need the well.</p><p>Hand sanitizer goes in the well because it’s tall, and mints go in L3 because they’re small. That’s also why the well goes all the way down to the floor.</p></div></div>
 <div id="q4"><h3>What items should be stored vertically, and what should be stored horizontally?</h3><div><p class="take">Tall things stand up. Flat and long things lie down.</p><p>Sunglasses and bottles stand in the well, so they take up less floor. Cards and pens lie flat, so I can see them all at once.</p></div></div>
 <div id="q5"><h3>How do I maximize the space?</h3><div><p class="take">Follow the walls.</p><p>The box gets wider and longer toward the top. Straight-sided trays that fit the floor would lose about 0.7 liters.</p></div></div>
-<div id="q6"><h3>How do I save on filament?</h3><div><p class="take">Print less, and put holes in it.</p><p>The walls have a diamond pattern. Test strips check the size before a full print. The full set is about 623 g.</p></div></div>
+<div id="q6"><h3>How do I save on filament?</h3><div><p class="take">Print less, and put holes in it.</p><p>The diamond pattern in the walls saves about 100 g. Test strips check the size before a full print. The full set is about 623 g.</p></div></div>
 </div></div>
 
 <div class="wide" id="learned"><h2>What I learned</h2>
@@ -247,9 +248,10 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <p>These are the STL files for the final design. They’re made for the 2016–2022 Prius. Print the test strip first to make sure your console is the same size as mine.</p>
 <ul class="dl"><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v14-box-strip.stl" download>Test strip</a><span>Print this first. Every bar should touch both walls.</span><span class="note">Flat, 13 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v14-fit-test-plate.stl" download>Joint test pieces</a><span>Four small pieces to check how the dovetails fit.</span><span class="note">29 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v14-well.stl" download>Well</a><span>Sunglasses and a bottle.</span><span class="note">Upright with a 5 mm brim, 119 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v14-tray-insert.stl" download>Tray insert</a><span>Cards and pens, inside the factory tray.</span><span class="note">Flat, no supports, 46 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v14-L1.stl" download>L1</a><span>Bottom tray.</span><span class="note">Upright, 115 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v14-L2.stl" download>L2</a><span>Middle tray.</span><span class="note">Upright, 140 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v14-L3.stl" download>L3</a><span>Top tray.</span><span class="note">Upright, 203 g</span></li></ul>
 <p class="note">Weights are estimates in PETG. Free to use and change under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The trays are a remix of <a href="https://www.printables.com/model/251780-4th-gen-prius-center-console-trays">NorMakes’ design</a>, so please credit them too.</p></div>
-<div class="two extra"><div><h3>How much filament</h3>
+<div class="two extra"><div><h3>The diamond pattern saves about 100 g of filament</h3>
+<p>With solid walls, the well and trays would be about 676 g. The pattern brings that down to about 577 g.</p>
 <div class="bars" id="bars"></div>
-<p class="note">These are estimates from the 3D models, in PETG. The final design uses the most of any version here, because it’s v14 with a bigger L1 and the insert. The first version isn’t on the chart because its L3 was modeled almost solid.</p></div>
+<p class="note">The striped part is what the pattern saves. The well saves the most because it’s nearly all walls. The insert doesn’t have the pattern, so it’s not here. These are estimates from the 3D models, in PETG.</p></div>
 <div><h3>Credits and where the measurements came from</h3>
 <ul>
 <li><a href="https://www.printables.com/model/251780-4th-gen-prius-center-console-trays">4th Gen Prius Center Console Trays</a> by NorMakes on Printables. This is what I started from. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
@@ -273,8 +275,9 @@ v14short:['v14','With the short L1'],v14:['v14','With the new L1'],v15:['v15','S
 const PROTO=[['p1','Drum','You roll the section you want up to the opening. You’d only see about a quarter of your stuff at a time.'],['p2','Bookshelf','Tall slabs that stand up like books. You pull out the one you need. They might get stuck against the walls.'],['p3','Amphitheater','Every item gets its own pocket, cut to the right depth. Things have to be close to the size it was made for.'],['p4','Peg forest','A pegboard with posts you can move around. Stuff could slide when you brake.'],['p5','Gondolas','Bins that hang from rails, with the floor open. They’d probably rattle while driving.']];
 const JOINT=[['v11','v11','The trays slide in slots that go all the way up. If you lift one end first, it tilts and can jam.'],['v12','v12','Wide channels, so L2 and L3 come out easily. But now they can rattle.'],['v13','v13','Snug when it’s all the way down, loose after you lift it about 10 mm. v14 uses this one.']];
 const FIX=[['v14short','Short L1'],['v14','New L1']];
-const BARS=[['2b',408],['v10',508],['v14',577],['v15',451],['Final design',623]];
-$('bars').innerHTML=BARS.map(([n,g,own])=>`<span>${n}</span><i class="${n[0]=='F'||own?'on':''}" style="width:${g/6.23}%">${own?`<s style="width:${100-own/g*100}%"></s><u>${g} g</u>`:g+' g'}</i>`).join('');
+/* grams with the lattice, and with solid walls */
+const BARS=[['Well',119,167],['L1',115,129],['L2',140,156],['L3',203,224]];
+$('bars').innerHTML=BARS.map(([n,g,w])=>`<span>${n}</span><i class="on" style="width:${w/2.24}%"><s style="width:${100-g/w*100}%"></s>${g} g</i><b>${w-g} g saved</b>`).join('');
 
 /* one 3D view, shown above or below the measuring section */
 const dock=()=>{const b=$('measure').getBoundingClientRect(),to=$(b.top+b.bottom<innerHeight?'slot2':'slot1');if($('stage').parentNode!=to)to.append($('stage'))};
@@ -302,6 +305,7 @@ document.querySelector('.tags').onclick=e=>{const b=e.target.closest('button');i
 const chips=(id,list,say)=>{const el=$(id);el.innerHTML=list.map(([k,n])=>`<button id="b-${id}-${k}" data-k="${k}">${id=='protos'?`<img src="thumb-${k}.webp" width="480" height="360" alt="">`:''}${n}${/^p[12]$/.test(k)?'<small>Favorite</small>':''}</button>`).join('');
  const pick=k=>{el.closest('section').dataset.k=k;for(const b of el.children)b.setAttribute('aria-pressed',b.dataset.k==k);if(say)$(say).textContent=list.find(x=>x[0]==k)[2]};
  el.onclick=e=>{const k=e.target.dataset.k;if(k){pick(k);show(k)}};pick(list[0][0])};
+{const el=$('changed');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.dataset.k=b.dataset.k;for(const x of el.querySelectorAll('button'))x.setAttribute('aria-pressed',x==b);show(b.dataset.k)}}
 chips('protos',PROTO,'psay');chips('joints',JOINT,'jsay');chips('fix',FIX);
 
 /* measurements on the photo */

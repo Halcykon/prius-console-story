@@ -1,4 +1,4 @@
-# AI, three pennies and a Prius
+# 3 pennies in a Prius
 
 An interactive page about designing 3D printed trays for the storage box under the armrest of a 2018 Prius.
 
