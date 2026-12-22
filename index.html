@@ -18,7 +18,7 @@ h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;font-weight:800;margin:0 0 
 h2{font-size:clamp(25px,2.8vw,32px);line-height:1.1;font-weight:800;margin:4px 0 12px;text-wrap:balance}
 p{margin:0 0 14px;max-width:62ch}
 section{padding:0 max(4vw,20px);min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding-block:48px}
-time{font-weight:700;color:var(--deep);font-size:15px}
+.step{font-weight:700;color:var(--deep);font-size:15px}
 b{font-weight:700}
 a{color:inherit;text-underline-offset:3px}
 button{font:500 16px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:6px 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
@@ -57,33 +57,33 @@ blockquote{margin:2px 0 16px;align-self:flex-start;max-width:46ch;background:lig
 <p>The center console box is the deep bin between the front seats of my 2018 Prius. The armrest is the lid. Everything gets thrown in there: sunglasses, credit cards, pens, a power bank, chargers, mints and hand sanitizer. It all ends up in a pile and I have to dig for what I need. I wanted a spot for each thing.</p>
 <p>I have a Bambu P2S and used Claude to make the models. It took 15 versions. I ended up with a tall open bin for the front, which I call the well, and an insert that divides up the tray the car came with. Scroll to see the other versions. You can spin the model, and the bubbles are roughly what I asked Claude along the way.</p></section>
 
-<section data-k="v1"><time>December 14</time><h2>Three stacked trays</h2>
+<section data-k="v1"><span class="step">Step 1</span><h2>Three stacked trays</h2>
 <p>I started with <a href="https://www.printables.com/model/251780-4th-gen-prius-center-console-trays">NorMakes’ trays from Printables</a>. I added dovetail joints, so each tray prints as two halves that slide together with no glue. I also added finger grips to lift them out.</p>
 <p>I printed L1, the bottom one.</p>
 <blockquote>L1 fits perfectly, but the compartments don’t work for what I keep in here, like sunglasses, a power bank and a hand sanitizer bottle.</blockquote></section>
 
-<section data-k="v2b"><time>December 14 and 15</time><h2>Adding a well</h2>
+<section data-k="v2b"><span class="step">Step 2</span><h2>Adding a well</h2>
 <p>I like seeing most of my stuff at a glance, so the front became a tall well for sunglasses and bottles.</p>
 <blockquote>Don’t raise the floor of the well for shorter things. That’s wasted space. I want to use all of the box and still keep everything organized and easy to grab.</blockquote>
 <p>To save filament, I dropped L1 and had L2 sit on a ledge and a small frame. Then I realized that would just make the lowest level unstable and rattle, so I changed my mind.</p>
 <p>The diamond pattern in the walls saves filament too, and that stayed.</p></section>
 
-<section data-k="v10"><time>December 17</time><h2>L1 comes back</h2>
+<section data-k="v10"><span class="step">Step 3</span><h2>L1 comes back</h2>
 <p>L1 was always fine, so v10 has it again, under L2 and L3, with the well in front.</p>
 <p>The problem was higher up. The box gets wider toward the top and the trays didn’t, and there was still room above them. So all three layers went to 48 mm.</p>
 <p>I also asked for a test strip as tall as the stack, so I could check the size without printing everything.</p></section>
 
-<section data-k="p1"><time>December 17</time><h2>Weird ones</h2>
+<section data-k="p1"><span class="step">Step 4</span><h2>Weird ones</h2>
 <blockquote>List the 10 most common ways people design organizers for a car’s console box, then ignore all of them. Build 5 rough prototypes that look nothing like those or each other, so I can borrow from the weird ones.</blockquote>
 <p>I particularly like the drum and the bookshelf. I thought they were very creative.</p>
 <div class="opts" id="protos"></div><p class="say" id="psay" aria-live="polite"></p></section>
 
-<section data-k="v11"><time>December 21</time><h2>Locking the trays to the well</h2>
+<section data-k="v11"><span class="step">Step 5</span><h2>Locking the trays to the well</h2>
 <p>I wanted L1, L2 and L3 to connect to the well with dovetail joints too, so the whole thing stays put.</p>
 <blockquote>If the trays lock into the well, L2 and L3 will be hard to take out. I want them snug so nothing rattles, but I still want to lift them out easily to get to what’s underneath.</blockquote>
 <div class="opts" id="joints"></div><p class="say" id="jsay" aria-live="polite"></p></section>
 
-<section data-k="strip"><time>December 21</time><h2>Measuring it with coins</h2>
+<section data-k="strip"><span class="step">Step 6</span><h2>Measuring it with coins</h2>
 <p>This is the most fascinating part. I had a hard time measuring the inside, because it’s deep and the walls lean out.</p>
 <blockquote>The console is a deep box and it’s hard to measure the inside. What are other ways to get an accurate number down there? Be creative. I want it accurate to 0.01 mm.</blockquote>
 <p>What we ended up using was a printed strip, some pennies and my phone camera. The strip is exactly 106 mm wide and a penny is 1.52 mm thick, so both work as rulers.</p>
@@ -101,7 +101,7 @@ blockquote{margin:2px 0 16px;align-self:flex-start;max-width:46ch;background:lig
 <p>Drag the slider to see the gap at each height. To check all of it, I printed a second strip, with each bar as wide as we thought the box was at that height.</p>
 <figure><img src="strip-in-box.jpg" alt="Second orange strip standing in the console box, with every crossbar touching both side walls"><figcaption>Second strip. I don’t think we got to 0.01 mm, but it fits perfectly.</figcaption></figure></section>
 
-<section data-k="box"><time>December 21</time><h2>It’s not really a box</h2>
+<section data-k="box"><span class="step">Step 7</span><h2>It’s not really a box</h2>
 <p>Once we had the numbers, the shape was more interesting than I expected.</p>
 <dl><div><dt>1.8°</dt><dd>How much each side wall leans out. You can barely see it, but the box is 10 mm wider by the top of the trays.</dd></div>
 <div><dt>About 20°</dt><dd>How much the back wall slopes. It stops about 124 mm up, then goes straight. The box is 44 mm longer there than at the floor.</dd></div>
@@ -109,18 +109,18 @@ blockquote{margin:2px 0 16px;align-self:flex-start;max-width:46ch;background:lig
 <div><dt>About 6 mm</dt><dd>What’s left between the top of the trays and the factory tray, going by the photos.</dd></div></dl>
 <p>The back slope comes from <a href="https://priuschat.com/threads/gen-4-prius-center-console-vault-or-safe.199285/">a PriusChat thread</a> where someone fit a cardboard box in theirs. My photo of the back shows the bend at about the same height. I also double checked the width near the top against <a href="https://makerworld.com/en/models/708102-prius-prime-console-tray">the Prius Prime console tray on MakerWorld</a>.</p></section>
 
-<section data-k="v14short"><time>December 21</time><h2>Wait, why is L1 so short?</h2>
+<section data-k="v14short"><span class="step">Step 8</span><h2>Wait, why is L1 so short?</h2>
 <p>v14 is 155 mm tall and follows the angle of the walls. Then I looked at it in 3D and L1 stopped way before the back.</p>
 <blockquote>Why is L1 so short in the 3D view? The one I printed goes all the way to the back and fits the slope perfectly. Is there a mistake here?</blockquote>
 <p>There was. Claude only used the front half of my L1. It had checked that nothing overlapped, but not that there was a big empty space back there. So it made a new L1.</p>
 <div class="opts" id="fix"></div></section>
 
-<section data-k="v15"><time>December 21</time><h2>Starting completely fresh</h2>
+<section data-k="v15"><span class="step">Step 9</span><h2>Starting completely fresh</h2>
 <p>I asked Claude how it would design this if we started over, for the three things I use most: sunglasses, credit cards and pens.</p>
 <p>That was v15. It swaps the factory tray for a printed one that slides, with two bins under it. Try the slider.</p>
 <p>I didn’t like it. It felt like it was basically a deeper tray. The front and rear bins didn’t add much to the organization and could just be empty space. So I never printed it, and asked what it would look like if I kept the factory tray.</p></section>
 
-<section data-k="now"><time>December 22</time><h2>Back to the well</h2>
+<section data-k="now"><span class="step">Step 10</span><h2>Back to the well</h2>
 <blockquote>Let’s go back to the v14 design, with the well and the trays, and add an insert for the factory tray.</blockquote>
 <p>The factory tray stays and gets an insert for cards and pens. The v14 well goes in front for sunglasses and a bottle. L1, L2 and L3 still fit behind it if I want them.</p>
 <figure><img style="max-height:300px;object-fit:cover" src="strip-in-tray.jpg" alt="Orange test strip lying in the black factory tray"><figcaption>I used the first strip to size the insert too. One penny fit lengthwise, none on the side.</figcaption></figure>
