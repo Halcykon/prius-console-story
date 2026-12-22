@@ -60,10 +60,11 @@ section .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.tag
 .pull{font-size:clamp(24px,2.7vw,34px);line-height:1.18;font-weight:800;margin:10px 0 22px;max-width:22ch;text-wrap:balance}.pull::before{content:"“"}.pull::after{content:"”"}
 .band{--bg:#0f5a63;--ink:#fff;--mut:#cfe4e6;--line:#4a868d;--deep:#a5e4eb;--field:#f58a1f;--copper:#e39a6f;position:relative;z-index:3;width:100vw;background:var(--bg);color:var(--ink);display:block;padding-block:clamp(48px,7vw,96px)}
 .in{max-width:1180px;margin:auto}
-.beat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px clamp(32px,6vw,88px);align-items:center;padding-block:clamp(36px,4.5vw,64px);border-top:1.5px solid var(--line)}.beat.top{border:0;padding-top:0;align-items:end}.beat:last-child{padding-bottom:0}.beat>*,.beat>*>:last-child{margin-bottom:0}.beat>figure{margin-top:0}.beat>figure .opts{margin-top:14px}
+.beat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:24px clamp(32px,6vw,88px);align-items:center;padding-block:clamp(36px,4.5vw,64px);border-top:1.5px solid var(--line)}.beat.top{border:0;padding-top:0;align-items:end}.beat:last-child{padding-bottom:0}.beat>*,.beat>*>:last-child{margin-bottom:0}.beat>figure{margin-top:0}.beat>figure .opts{margin-top:14px}
+.beat h3{font-size:clamp(28px,3vw,40px);line-height:1.08;margin-bottom:14px}.beat:not(.top)>div:first-child>p:not(.pull){font-size:19px}.beat .pull{font-size:26px}.beat .note{font-style:italic;font-size:15px;line-height:1.45;color:var(--mut);max-width:none;margin:0 12px 0 0}.beat.top blockquote{max-width:none;width:auto;margin:24px 12px 16px 0}
 .beat h3 i{display:block;font-style:normal;font-size:clamp(44px,4.6vw,64px);line-height:1;color:var(--field);margin-bottom:10px}.beat .at{margin-top:22px;grid-template-columns:minmax(0,150px) minmax(0,1fr)}.beat .pull{margin:18px 0}.beat blockquote{margin-top:24px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px)}
-.big{font-size:20px;line-height:1.4;max-width:30ch}.big b{display:block;font-size:clamp(64px,9.5vw,132px);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:12px;white-space:nowrap}
+.big{font-size:16px;line-height:1.45;color:var(--mut)}.big b{display:block;font-size:24px;line-height:1.2;font-weight:800;color:var(--ink);margin-bottom:4px}
 .learn{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px clamp(28px,4vw,48px);margin:16px 0 0;max-width:none}.learn li{margin:0}.learn b{display:block;font-size:22px;line-height:1.25;margin-bottom:4px}
 .learn img,.coins{width:100%;height:clamp(170px,19vw,260px);object-fit:cover;border-radius:4px;margin-bottom:14px}.coins{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:#0f5a63}
 #learned>h2{font-size:20px;line-height:1.3;color:var(--deep)}#learned>.pull{max-width:32ch;font-size:clamp(30px,4.4vw,56px);line-height:1.08;margin:10px 0 18px}.lede{font-size:20px;max-width:46ch;margin-bottom:44px}
@@ -170,7 +171,7 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <span class="step">Step 6</span><h3>Measuring it with coins</h3>
 <p>I had a hard time measuring the inside, because it’s deep and the walls lean out.</p></div>
 <div><blockquote><small>Me to Claude</small>The console is a deep box and it’s hard to measure the inside. What are other ways to get an accurate number down there? Be creative. I want it accurate to 0.01 mm.</blockquote>
-<p class="aside">This prompt was also inspired by <a href="https://x.com/poteto">poteto</a>. The goal wasn’t to actually get to 0.01 mm. It was to push the limits of AI and make it really think about how to solve the problem.</p></div></div>
+<p class="note">This prompt was also inspired by <a href="https://x.com/poteto">poteto</a>. The goal wasn’t to actually get to 0.01 mm. It was to push the limits of AI and make it really think about how to solve the problem.</p></div></div>
 <div class="beat"><div><h3><i>1</i>Start with things I know the size of</h3>
 <p>A printed strip that’s exactly <b>106 mm</b> wide, and some pennies.</p></div>
 <div class="big"><b id="pn">1.52 mm</b><span id="pt" aria-live="polite">How thick a penny is. It’s the same every time, so it works as a ruler.</span><div id="coins"><div id="stack" aria-hidden="true"><i></i></div><button id="add">Add a penny</button></div></div></div>
