@@ -49,90 +49,150 @@ figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 .note{color:var(--mut);font-size:15px}ul{padding-left:20px;margin:0;max-width:75ch}li{margin-bottom:9px}
 dl{margin:4px 0 14px}dl div{display:grid;gap:14px;padding:11px 0;border-top:1.5px solid var(--line)}dt{font-weight:800;font-size:22px;line-height:1.2;white-space:nowrap}dd{margin:0;font-size:16px;line-height:1.45}dl div{grid-template-columns:132px minmax(0,1fr)}
 blockquote{margin:2px 0 16px;align-self:flex-start;max-width:46ch;background:light-dark(#efe8e2,#35281f);border-radius:14px 14px 14px 3px;padding:10px 15px;line-height:1.4}
-@media(max-width:760px){main{display:flex;flex-direction:column}#stage{order:-1;height:44vh;min-height:300px;z-index:2}section{min-height:0;padding-block:36px}section:last-child{padding-bottom:60px}#cap{font-size:18px;left:16px;top:12px}#cap small{font-size:14px}#lift{left:16px;bottom:6px}.say{min-height:0}}
+html{scroll-behavior:smooth}
+#menu{position:sticky;top:0;z-index:5;display:flex;gap:4px;height:48px;padding:0 max(calc(4vw - 10px),10px);background:var(--bg);border-bottom:1.5px solid var(--line);overflow-x:auto;scrollbar-width:none}
+#menu a{flex:none;display:flex;align-items:center;padding:0 10px;text-decoration:none;font-size:15px;font-weight:500;color:var(--mut);white-space:nowrap;box-shadow:inset 0 0 0 var(--ink)}
+#menu a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -4px 0 var(--field)}
+#stage{top:48px;height:calc(100vh - 48px)}
+[id]{scroll-margin-top:48px}
+h3{font-size:clamp(23px,2.3vw,28px);line-height:1.15;font-weight:800;margin:2px 0 8px;text-wrap:balance}
+h4{font-size:18px;line-height:1.3;margin:0 0 8px}
+.phase{margin-bottom:34px}.phase h2{font-size:clamp(34px,4.2vw,50px);line-height:1.02;margin:0 0 8px}.phase p{color:var(--mut);margin:0;font-size:18px}
+.take{font-size:20px;line-height:1.35;font-weight:700;margin-bottom:16px;max-width:36ch;text-wrap:pretty}
+section ul,section ol{margin:0 0 16px;max-width:62ch}li::marker{color:var(--deep);font-weight:700}ol{padding-left:22px}
+.sum{margin:0 0 18px}.sum div{grid-template-columns:92px minmax(0,1fr)}.sum dt{font-size:16px;line-height:1.45;color:var(--deep)}
+section .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.tags li{margin:0;padding:2px 10px;border:1.5px solid var(--line);border-radius:4px;font-size:15px}
+blockquote small{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bottom:2px}
+.pull{font-size:clamp(24px,2.7vw,34px);line-height:1.18;font-weight:800;margin:10px 0 22px;max-width:22ch;text-wrap:balance}.pull::before{content:"“"}.pull::after{content:"”"}
+.band{--bg:#0f5a63;--ink:#fff;--mut:#cfe4e6;--line:#4a868d;--deep:#a5e4eb;--field:#f58a1f;--copper:#e39a6f;position:relative;z-index:3;width:100vw;background:var(--bg);color:var(--ink);display:block;padding-block:clamp(48px,7vw,96px)}
+.band blockquote{background:#0a434a}.in{max-width:1180px;margin:auto}.in>*{margin-bottom:44px}.in>:last-child{margin-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px)}.two.photo{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}.head{align-items:end}
+.two.photo ol{margin-bottom:26px}.band .pull{max-width:none;font-size:clamp(28px,4vw,48px)}
+.big{font-size:20px;line-height:1.4;max-width:30ch}.big b{display:block;font-size:clamp(64px,9.5vw,132px);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:12px;white-space:nowrap}
+.learn{padding:0;list-style:none;counter-reset:l;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px 32px;margin:22px 0 0;max-width:none}.learn li{border-top:3px solid var(--field);padding-top:12px;margin:0}.learn b{display:block;font-size:20px;line-height:1.25;margin-bottom:4px}
+.wide h2{font-size:clamp(34px,4.2vw,50px)}.extra{margin-top:72px;font-size:15px}.extra h3{font-size:20px}.extra .bars i{height:30px}.extra .note{font-size:14px}
+.line{--bg:light-dark(#f4efea,#281d18);--ink:light-dark(#1d1715,#fbf3ec);--mut:light-dark(#5f5650,#c9bbb0);--field:light-dark(#f58a1f,#c4620d);padding-block:44px;min-height:0}.line .in{max-width:1500px}.line .in>*{margin-bottom:18px}.line h2{margin-top:0}
+section .tl{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:repeat(7,minmax(132px,1fr));gap:14px;overflow-x:auto}.tl li{margin:0}.tl a{display:block;text-decoration:none;font-size:15px;line-height:1.35}.tl a:hover b{text-decoration:underline}.tl img{height:auto;margin-bottom:8px}.tl b{display:block;font-size:17px}.tl li:last-child img{outline:4px solid var(--ink);outline-offset:-4px}
+#protos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#protos button{display:flex;flex-direction:column;align-items:center;padding:0 0 6px;overflow:hidden;font-size:13px;line-height:1.25}#protos img{height:auto;border-radius:0;margin-bottom:6px;pointer-events:none}#protos small{display:block;font-size:12px;font-weight:700;pointer-events:none}
+.wide .pull{max-width:20ch;margin-top:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){.two,.two.photo{grid-template-columns:minmax(0,1fr)}#menu{padding:0 8px}#protos{grid-template-columns:repeat(3,minmax(0,1fr))}section[id]{scroll-margin-top:calc(max(44vh,300px) + 48px)}section.band,#top{scroll-margin-top:48px}.phase{margin-bottom:24px}main{display:flex;flex-direction:column}#stage{order:-1;height:44vh;min-height:300px;z-index:2}section{min-height:0;padding-block:36px}section:last-child{padding-bottom:60px}#cap{font-size:18px;left:16px;top:12px}#cap small{font-size:14px}#lift{left:16px;bottom:6px}.say{min-height:0}}
 </style></head><body>
+<nav id="menu" aria-label="Parts of the story"><a href="#top">Summary</a><a href="#first">First tries</a><a href="#explore">Exploring</a><a href="#measure">Measuring</a><a href="#final">Final design</a><a href="#learned">What I learned</a></nav>
 <main><div id="text">
-<section data-k="now"><h1>AI, three pennies and a Prius</h1>
-<p class="sub">The storage box under my car’s armrest was a jumbled mess, so I co-designed 3D printed trays for it with Claude. We pieced together the dimensions from online research, then used pennies and a photo to get them right.</p>
-<p>The center console box is the deep bin between the front seats of my 2018 Prius. The armrest is the lid. Everything gets thrown in there: sunglasses, credit cards, pens, a power bank, chargers, mints and hand sanitizer. It all ends up in a pile and I have to dig for what I need. I wanted a spot for each thing.</p>
-<p>I have a Bambu P2S and used Claude to make the models. It took 15 versions. I ended up with a tall open bin for the front, which I call the well, and an insert that divides up the tray the car came with. Scroll to see the other versions. You can spin the model, and the bubbles are roughly what I asked Claude along the way.</p></section>
+<section data-k="now" id="top"><h1>AI, three pennies and a Prius</h1>
+<p class="sub">I co-designed 3D printed trays with Claude for the storage box under my car’s armrest, and measured it with pennies and a photo.</p>
+<dl class="sum"><div><dt>Problem</dt><dd>The box is deep and everything gets thrown in. It’s a jumbled mess and I have to dig for what I need.</dd></div>
+<div><dt>My role</dt><dd>I decided what it had to do, printed and measured in the car, and picked what to keep. Claude made the models and did the math.</dd></div>
+<div><dt>Tools</dt><dd>Claude, a Bambu P2S, PETG, a phone camera and three pennies.</dd></div>
+<div><dt>Result</dt><dd>15 versions later, a tall open bin and an insert for the tray the car came with. I haven’t tried them in the car yet.</dd></div></dl>
+<p>What I keep in there:</p>
+<ul class="tags"><li>Sunglasses</li><li>Credit cards</li><li>Pens</li><li>Power bank</li><li>Chargers</li><li>Mints</li><li>Hand sanitizer</li></ul>
+<p class="note">It’s the center console box between the front seats of my 2018 Prius. You can spin the model. The bubbles are roughly what I asked Claude along the way.</p></section>
 
-<section data-k="v1"><span class="step">Step 1</span><h2>Three stacked trays</h2>
-<p>I started with <a href="https://www.printables.com/model/251780-4th-gen-prius-center-console-trays">NorMakes’ trays from Printables</a>. I added dovetail joints, so each tray prints as two halves that slide together with no glue. I also added finger grips to lift them out.</p>
-<p>I printed L1, the bottom one.</p>
-<blockquote>L1 fits perfectly, but the compartments don’t work for what I keep in here, like sunglasses, a power bank and a hand sanitizer bottle.</blockquote></section>
+<section class="band line" data-k="now"><div class="in"><h2>How it changed</h2>
+<ol class="tl"><li><a href="#first"><img src="thumb-v1.webp" width="480" height="360" alt="" loading="lazy"><b>v1</b>Three stacked trays</a></li><li><a href="#s2"><img src="thumb-v2b.webp" width="480" height="360" alt="" loading="lazy"><b>2b</b>A well in front</a></li><li><a href="#s3"><img src="thumb-v10.webp" width="480" height="360" alt="" loading="lazy"><b>v10</b>L1 comes back</a></li><li><a href="#s5"><img src="thumb-v11.webp" width="480" height="360" alt="" loading="lazy"><b>v11</b>Trays lock to the well</a></li><li><a href="#final"><img src="thumb-v14.webp" width="480" height="360" alt="" loading="lazy"><b>v14</b>Follows the walls</a></li><li><a href="#s9"><img src="thumb-v15.webp" width="480" height="360" alt="" loading="lazy"><b>v15</b>Starting over</a></li><li><a href="#s10"><img src="thumb-now.webp" width="480" height="360" alt="" loading="lazy"><b>Final design</b>Well and tray insert</a></li></ol></div></section>
 
-<section data-k="v2b"><span class="step">Step 2</span><h2>Adding a well</h2>
-<p>I like seeing most of my stuff at a glance, so the front became a tall well for sunglasses and bottles.</p>
-<blockquote>Don’t raise the floor of the well for shorter things. That’s wasted space. I want to use all of the box and still keep everything organized and easy to grab.</blockquote>
-<p>To save filament, I dropped L1 and had L2 sit on a ledge and a small frame. Then I realized that would just make the lowest level unstable and rattle, so I changed my mind.</p>
-<p>The diamond pattern in the walls saves filament too, and that stayed.</p></section>
+<section data-k="v1" id="first"><div class="phase"><h2>First tries</h2><p>Start from something that exists, print a piece, and see what’s wrong with it.</p></div>
+<span class="step">Step 1</span><h3>Three stacked trays</h3>
+<p class="take">I started from someone else’s trays and got rid of the glue.</p>
+<p>I used <a href="https://www.printables.com/model/251780-4th-gen-prius-center-console-trays">NorMakes’ trays from Printables</a> and changed two things:</p>
+<ul><li><b>Dovetail joints.</b> Each tray prints as two halves that slide together with no glue.</li><li><b>Finger grips.</b> They make the trays easier to lift out.</li></ul>
+<p>The trays are L1, L2 and L3, from the bottom up. I printed L1 first.</p>
+<blockquote><small>Me to Claude</small>L1 fits perfectly, but the compartments don’t work for what I keep in here, like sunglasses, a power bank and a hand sanitizer bottle.</blockquote></section>
 
-<section data-k="v10"><span class="step">Step 3</span><h2>L1 comes back</h2>
-<p>L1 was always fine, so v10 has it again, under L2 and L3, with the well in front.</p>
-<p>The problem was higher up. The box gets wider toward the top and the trays didn’t, and there was still room above them. So all three layers went to 48 mm.</p>
-<p>I also asked for a test strip as tall as the stack, so I could check the size without printing everything.</p></section>
+<section data-k="v2b" id="s2"><span class="step">Step 2</span><h3>Adding a well</h3>
+<p class="take">A tall open bin in front, so I can see most of my stuff at a glance.</p>
+<p>I call it the well. It’s for sunglasses and bottles.</p>
+<blockquote><small>Me to Claude</small>Don’t raise the floor of the well for shorter things. That’s wasted space. I want to use all of the box and still keep everything organized and easy to grab.</blockquote>
+<ul><li><b>What stayed:</b> the diamond pattern in the walls. It saves filament.</li><li><b>What didn’t:</b> dropping L1 to save more. L2 sat on a ledge and a small frame, and I realized the lowest level would be unstable and rattle.</li></ul></section>
 
-<section data-k="p1"><span class="step">Step 4</span><h2>Weird ones</h2>
-<p>I got <a href="https://x.com/poteto/status/2132991639727849748">this prompt</a> from <a href="https://x.com/poteto">poteto</a>, an engineer at xAI, the company that makes Grok. The idea is to get a bunch of weird versions first, then borrow the best parts.</p>
-<blockquote>List the 10 most common ways people design organizers for a car’s console box, then ignore all of them. Build 5 rough prototypes that look nothing like those or each other, so I can borrow from the weird ones.</blockquote>
-<p>I particularly like the drum and the bookshelf. I thought they were very creative.</p>
+<section data-k="v10" id="s3"><span class="step">Step 3</span><h3>L1 comes back</h3>
+<p class="take">The box gets wider toward the top. The trays didn’t.</p>
+<p>L1 was always fine, so v10 has it again, under L2 and L3. The problem was higher up, where the trays were too narrow and there was still room above them.</p>
+<ul><li>All three layers went to 48 mm.</li><li>I asked for a test strip as tall as the stack, so I could check the size without printing everything.</li></ul></section>
+
+<section data-k="p1" id="explore"><div class="phase"><h2>Exploring</h2><p>Get far away from the obvious answer, then work out how the parts fit together.</p></div>
+<span class="step">Step 4</span><h3>Weird ones</h3>
+<p class="take">Five weird versions first, then borrow the best parts.</p>
+<p>I got <a href="https://x.com/poteto/status/2132991639727849748">this prompt</a> from <a href="https://x.com/poteto">poteto</a>, an engineer at xAI, the company that makes Grok.</p>
+<blockquote><small>Me to Claude</small>List the 10 most common ways people design organizers for a car’s console box, then ignore all of them. Build 5 rough prototypes that look nothing like those or each other, so I can borrow from the weird ones.</blockquote>
+<p>I particularly like <b>the drum</b> and <b>the bookshelf</b>. I thought they were very creative.</p>
 <div class="opts" id="protos"></div><p class="say" id="psay" aria-live="polite"></p></section>
 
-<section data-k="v11"><span class="step">Step 5</span><h2>Locking the trays to the well</h2>
+<section data-k="v11" id="s5"><span class="step">Step 5</span><h3>Locking the trays to the well</h3>
+<p class="take">It has to be snug, but still easy to take out.</p>
 <p>I wanted L1, L2 and L3 to connect to the well with dovetail joints too, so the whole thing stays put.</p>
-<blockquote>If the trays lock into the well, L2 and L3 will be hard to take out. I want them snug so nothing rattles, but I still want to lift them out easily to get to what’s underneath.</blockquote>
+<blockquote><small>Me to Claude</small>If the trays lock into the well, L2 and L3 will be hard to take out. I want them snug so nothing rattles, but I still want to lift them out easily to get to what’s underneath.</blockquote>
+<p>It took three tries:</p>
 <div class="opts" id="joints"></div><p class="say" id="jsay" aria-live="polite"></p></section>
 
-<section data-k="strip"><span class="step">Step 6</span><h2>Measuring it with coins</h2>
-<p>This is the most fascinating part. I had a hard time measuring the inside, because it’s deep and the walls lean out.</p>
-<blockquote>The console is a deep box and it’s hard to measure the inside. What are other ways to get an accurate number down there? Be creative. I want it accurate to 0.01 mm.</blockquote>
-<p>What we ended up using was a printed strip, some pennies and my phone camera. The strip is exactly 106 mm wide and a penny is 1.52 mm thick, so both work as rulers.</p>
-<p>I pushed the strip against one wall, stacked pennies in the gap on the other side, and took a photo. Claude used computer vision to find the strip and the walls. Since it knew the real size of the strip, it could work out the gap at every bar from one picture.</p>
-<figure><div class="opts"><button id="m-on" aria-pressed="true">What Claude measured</button><button id="m-off" aria-pressed="false">Just the photo</button></div>
+<section class="band" data-k="box" id="measure"><div class="in">
+<div class="two head"><div><div class="phase"><h2>Measuring</h2><p>The most fascinating part.</p></div>
+<span class="step">Step 6</span><h3>Measuring it with coins</h3>
+<p class="take">A printed strip and three pennies turned one photo into a ruler.</p>
+<p>I had a hard time measuring the inside, because it’s deep and the walls lean out.</p>
+<blockquote><small>Me to Claude</small>The console is a deep box and it’s hard to measure the inside. What are other ways to get an accurate number down there? Be creative. I want it accurate to 0.01 mm.</blockquote></div>
+<p class="big"><b>1.52 mm</b>How thick a penny is. It’s the same every time, so it works as a ruler.</p></div>
+<div class="two photo"><figure><div class="opts"><button id="m-on" aria-pressed="true">What Claude measured</button><button id="m-off" aria-pressed="false">Just the photo</button></div>
 <div style="position:relative"><img src="first-strip.jpg" width="1200" height="868" style="height:auto" alt="Orange test strip against the front wall of the black console box, with a stack of pennies filling the gap at the bottom left">
 <svg id="marks" viewBox="0 0 1200 868" role="img" aria-label="Measurements drawn on the photo: each bar is 106 mm, the gap is 10.3 mm at 96 mm up, 7.1 mm at 48 mm up, and three pennies at the floor" style="position:absolute;inset:0;width:100%;height:100%"></svg></div>
 <figcaption>The first strip. The bars are the ruler. Blue is the gap between the strip and the wall, and it gets bigger as the box gets wider.</figcaption></figure>
-<p>The pennies were a good check. From the photo alone, the gap at the floor came out to 4.0 mm. Three pennies is 4.6 mm.</p>
-<p>We did the same thing for the height. I took photos of the strip standing under the factory tray, and Claude figured out where the camera was to estimate how much room was left. That’s how we got to 155 mm.</p>
-<div id="gap"><div class="opts"><button id="g-old" aria-pressed="true">First trays</button><button id="g-new" aria-pressed="false">v14</button></div>
+<div><h4>How it worked</h4><ol><li>I pushed the strip against one wall. It’s exactly <b>106 mm</b> wide.</li><li>I stacked pennies in the gap on the other side and took a photo.</li><li>Claude used <b>computer vision</b> to find the strip and the walls.</li><li>It knew the real size of the strip, so it could work out the gap at every bar from one picture.</li></ol>
+<h4>Was it right?</h4><ul><li>The photo alone said <b>4.0 mm</b> at the floor.</li><li>Three pennies is <b>4.6 mm</b>.</li></ul></div></div>
+<p class="pull">I thought it was really cool to use coins.</p>
+<div class="two"><div><h4>The gap at each height</h4><div id="gap"><div class="opts"><button id="g-old" aria-pressed="true">First trays</button><button id="g-new" aria-pressed="false">v14</button></div>
 <svg id="gs" viewBox="0 0 440 210" role="img" aria-label="Cross-section of the box with a tray inside, and the gap beside it filled with pennies"></svg>
 <output id="go" for="gz"></output><p id="gt" style="margin:0 0 6px"></p>
-<label for="gz">Height above the floor</label><input id="gz" type="range" min="0" max="150" value="0"></div>
-<p>Drag the slider to see the gap at each height. To check all of it, I printed a second strip, with each bar as wide as we thought the box was at that height.</p>
-<figure><img src="strip-in-box.jpg" alt="Second orange strip standing in the console box, with every crossbar touching both side walls"><figcaption>Second strip. I don’t think we got to 0.01 mm, but it fits perfectly.</figcaption></figure></section>
+<label for="gz">Height above the floor</label><input id="gz" type="range" min="0" max="150" value="0"></div></div>
+<div><h4>Checking all of it</h4><p>I printed a second strip, with each bar as wide as we thought the box was at that height.</p><figure><img src="strip-in-box.jpg" alt="Second orange strip standing in the console box, with every crossbar touching both side walls"><figcaption>Second strip. I don’t think we got to 0.01 mm, but it fits perfectly.</figcaption></figure></div></div>
+<p><b>The height worked the same way.</b> I took photos of the strip standing under the factory tray, and Claude figured out where the camera was to estimate how much room was left. That’s how we got to 155 mm.</p>
+</div></section>
 
-<section data-k="box"><span class="step">Step 7</span><h2>It’s not really a box</h2>
-<p>Once we had the numbers, the shape was more interesting than I expected.</p>
-<dl><div><dt>1.8°</dt><dd>How much each side wall leans out. You can barely see it, but the box is 10 mm wider by the top of the trays.</dd></div>
+<section data-k="box"><span class="step">Step 7</span><h3>It’s not really a box</h3>
+<p class="take">It’s 10 mm wider at the top of the trays than at the floor.</p>
+
+<dl class="nums"><div><dt>1.8°</dt><dd>How much each side wall leans out. You can barely see it, but the box is 10 mm wider by the top of the trays.</dd></div>
 <div><dt>About 20°</dt><dd>How much the back wall slopes. It stops about 124 mm up, then goes straight. The box is 44 mm longer there than at the floor.</dd></div>
 <div><dt>0.7 liters</dt><dd>The space you’d lose with straight-sided trays that fit the floor. That’s the see-through part in the model.</dd></div>
 <div><dt>About 6 mm</dt><dd>What’s left between the top of the trays and the factory tray, going by the photos.</dd></div></dl>
-<p>The back slope comes from <a href="https://priuschat.com/threads/gen-4-prius-center-console-vault-or-safe.199285/">a PriusChat thread</a> where someone fit a cardboard box in theirs. My photo of the back shows the bend at about the same height. I also double checked the width near the top against <a href="https://makerworld.com/en/models/708102-prius-prime-console-tray">the Prius Prime console tray on MakerWorld</a>, and the size of my factory tray against <a href="https://makerworld.com/en/models/1086714-toyota-prius-center-extra-tray">the center extra tray</a>, also on MakerWorld.</p></section>
+<p>How I checked:</p>
+<ul><li><b>Back slope:</b> from <a href="https://priuschat.com/threads/gen-4-prius-center-console-vault-or-safe.199285/">a PriusChat thread</a> where someone fit a cardboard box in theirs. My photo shows the bend at about the same height.</li>
+<li><b>Width near the top:</b> against <a href="https://makerworld.com/en/models/708102-prius-prime-console-tray">the Prius Prime console tray on MakerWorld</a>.</li>
+<li><b>Factory tray:</b> against <a href="https://makerworld.com/en/models/1086714-toyota-prius-center-extra-tray">the center extra tray</a>, also on MakerWorld.</li></ul></section>
 
-<section data-k="v14short"><span class="step">Step 8</span><h2>Wait, why is L1 so short?</h2>
-<p>v14 is 155 mm tall and follows the angle of the walls. Then I looked at it in 3D and L1 stopped way before the back.</p>
-<blockquote>Why is L1 so short in the 3D view? The one I printed goes all the way to the back and fits the slope perfectly. Is there a mistake here?</blockquote>
+<section data-k="v14short" id="final"><div class="phase"><h2>Final design</h2><p>Fix the mistakes, try starting over, and pick one.</p></div>
+<span class="step">Step 8</span><h3>Wait, why is L1 so short?</h3>
+<p class="take">The 3D view showed a mistake that Claude’s checks missed.</p>
+<p>v14 is 155 mm tall and follows the angle of the walls. But L1 stopped way before the back.</p>
+<blockquote><small>Me to Claude</small>Why is L1 so short in the 3D view? The one I printed goes all the way to the back and fits the slope perfectly. Is there a mistake here?</blockquote>
 <p>There was. Claude only used the front half of my L1. It had checked that nothing overlapped, but not that there was a big empty space back there. So it made a new L1.</p>
 <div class="opts" id="fix"></div></section>
 
-<section data-k="v15"><span class="step">Step 9</span><h2>Starting completely fresh</h2>
-<p>I asked Claude how it would design this if we started over, for the three things I use most: sunglasses, credit cards and pens.</p>
-<p>That was v15. It swaps the factory tray for a printed one that slides, with two bins under it. Try the slider.</p>
-<p>I didn’t like it. It felt like it was basically a deeper tray. The front and rear bins didn’t add much to the organization and could just be empty space. So I never printed it, and asked what it would look like if I kept the factory tray.</p></section>
+<section data-k="v15" id="s9"><span class="step">Step 9</span><h3>Starting completely fresh</h3>
+<p class="take">I tried a whole new design and didn’t use it.</p>
+<p>I asked Claude how it would design this if we started over, for the three things I use most: sunglasses, credit cards and pens. That was v15. Try the slider.</p>
+<ul><li>A printed tray that slides, instead of the factory one.</li><li>Two bins under it, front and rear.</li></ul>
+<p class="pull">It felt like it was basically a deeper tray.</p>
+<p>The bins didn’t add much to the organization and could just be empty space. So I never printed it.</p></section>
 
-<section data-k="now"><span class="step">Step 10</span><h2>Back to the well</h2>
-<blockquote>Let’s go back to the v14 design, with the well and the trays, and add an insert for the factory tray.</blockquote>
-<p>The factory tray stays and gets an insert for cards and pens. The v14 well goes in front for sunglasses and a bottle. L1, L2 and L3 still fit behind it if I want them.</p>
+<section data-k="now" id="s10"><span class="step">Step 10</span><h3>Back to the well</h3>
+<p class="take">Keep the factory tray and make it work better.</p>
+<blockquote><small>Me to Claude</small>Let’s go back to the v14 design, with the well and the trays, and add an insert for the factory tray.</blockquote>
+<ul><li><b>Insert:</b> cards and pens, inside the factory tray.</li><li><b>Well:</b> sunglasses and a bottle, in front.</li><li><b>L1, L2 and L3:</b> optional. They still fit behind the well if I want them.</li></ul>
+<figure><svg viewBox="-1 -1 148 109" role="img" aria-label="Top view of the insert, 146 by 107 mm: a pen channel along one side, a card spot and an open spot along the other" style="width:100%;max-width:440px;display:block"><rect width="146" height="107" rx="4" fill="#8a6a45"/><rect x="1.6" y="48.4" width="89" height="57" rx="3" fill="#f5cf9c"/><text x="46.1" y="75.9" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d1715">Cards</text><text x="46.1" y="84.4" text-anchor="middle" font-size="6" fill="#1d1715">89 × 57 mm</text><rect x="92.2" y="48.4" width="52.2" height="57" rx="3" fill="#f5cf9c"/><text x="118.30000000000001" y="75.9" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d1715">Open</text><text x="118.30000000000001" y="84.4" text-anchor="middle" font-size="6" fill="#1d1715">52 × 57 mm</text><rect x="1.6" y="1.6" width="142.8" height="45.2" rx="3" fill="#f5cf9c"/><text x="73.0" y="23.200000000000003" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d1715">Pens</text><text x="73.0" y="31.700000000000003" text-anchor="middle" font-size="6" fill="#1d1715">45 mm wide, open at both ends</text></svg><figcaption>The insert from above. It’s 107 × 146 mm and 20 mm tall.</figcaption></figure>
 <figure><img style="max-height:300px;object-fit:cover" src="strip-in-tray.jpg" alt="Orange test strip lying in the black factory tray"><figcaption>I used the first strip to size the insert too. One penny fit lengthwise, none on the side.</figcaption></figure>
-<p>I haven’t tried the well or the insert in the car yet.</p></section>
+<p>Next is trying the well and the insert in the car.</p></section>
 </div>
 <div id="stage"><p id="cap" aria-live="polite"></p><label id="lift"><span>Lift apart</span><input id="t" type="range" min="0" max="100" value="0"></label></div></main>
 
-<div class="wide"><h2>How much filament</h2>
+<div class="wide" id="learned"><h2>What I learned</h2>
+<div class="two"><p class="pull">It’s incredible how much Claude can help with redesign, and with measuring without specialized tools.</p>
+<div><h3>What I’ll do from now on</h3><ol class="learn"><li><b>Print test strips</b>They check the size before I print the whole thing.</li><li><b>Measure with pennies</b>They work for gaps that are hard to reach.</li></ol></div></div>
+<div class="two extra"><div><h3>How much filament</h3>
 <div class="bars" id="bars"></div>
-<p class="note">These are estimates from the 3D models, in PETG. The well and insert are only 165 g because they’re not a full set. If I add L1, L2 and L3, it’s 623 g, which is the most of any version here. The first version isn’t on the chart because its L3 was modeled almost solid.</p>
-<h2 style="margin-top:56px">Credits and where the measurements came from</h2>
+<p class="note">These are estimates from the 3D models, in PETG. The well and insert are only 165 g because they’re not a full set. If I add L1, L2 and L3, it’s 623 g, which is the most of any version here. The first version isn’t on the chart because its L3 was modeled almost solid.</p></div>
+<div><h3>Credits and where the measurements came from</h3>
 <ul>
 <li><a href="https://www.printables.com/model/251780-4th-gen-prius-center-console-trays">4th Gen Prius Center Console Trays</a> by NorMakes on Printables. This is what I started from. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
 <li><a href="https://priuschat.com/threads/gen-4-prius-center-console-vault-or-safe.199285/">Gen 4 Prius center console vault or safe</a> on PriusChat. Someone fit a cardboard box in theirs. The box length and the slope at the back come from that thread.</li>
@@ -140,7 +200,7 @@ blockquote{margin:2px 0 16px;align-self:flex-start;max-width:46ch;background:lig
 <li><a href="https://makerworld.com/en/models/1086714-toyota-prius-center-extra-tray">Toyota Prius center extra tray</a> on MakerWorld. It has a 127 × 165 mm rim, same as what I traced from my factory tray.</li>
 <li><a href="https://makerworld.com/en/models/3813437-prius-2018-gen-4-center-console">Prius 2018 Gen 4 center console</a> on MakerWorld. Another center console print for the same Prius as mine.</li>
 <li>The prompt for the weird ones is from <a href="https://x.com/poteto/status/2132991639727849748">a post by poteto</a> on X.</li>
-<li>My own car, two test strips and some pennies for the width, the height and the inside of the factory tray.</li></ul></div>
+<li>My own car, two test strips and some pennies for the width, the height and the inside of the factory tray.</li></ul></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -158,9 +218,14 @@ const FIX=[['v14short','Short L1'],['v14','New L1']];
 const BARS=[['2b',408],['v10',508],['v14',577],['v15',451],['Well and insert',165],['…plus L1, L2, L3',623,165]];
 $('bars').innerHTML=BARS.map(([n,g,own])=>`<span>${n}</span><i class="${n[0]=='W'||own?'on':''}" style="width:${g/6.23}%">${own?`<s style="width:${100-own/g*100}%"></s><u>${g} g</u>`:g+' g'}</i>`).join('');
 
+/* menu */
+const links=[...document.querySelectorAll('#menu a')],mark=()=>{let c=links[0];for(const a of links)if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.6)c=a;
+ if(c.hasAttribute('aria-current'))return;for(const a of links)a.toggleAttribute('aria-current',a==c);const m=$('menu');m.scrollLeft=c.offsetLeft-m.clientWidth/2+c.clientWidth/2};
+addEventListener('scroll',mark,{passive:true});mark();
+
 /* 3D stage */
 let show=()=>{},cur='';
-const chips=(id,list,say)=>{const el=$(id);el.innerHTML=list.map(([k,n])=>`<button id="b-${id}-${k}" data-k="${k}">${n}</button>`).join('');
+const chips=(id,list,say)=>{const el=$(id);el.innerHTML=list.map(([k,n])=>`<button id="b-${id}-${k}" data-k="${k}">${id=='protos'?`<img src="thumb-${k}.webp" width="480" height="360" alt="">`:''}${n}${/^p[12]$/.test(k)?'<small>Favorite</small>':''}</button>`).join('');
  const pick=k=>{el.closest('section').dataset.k=k;for(const b of el.children)b.setAttribute('aria-pressed',b.dataset.k==k);if(say)$(say).textContent=list.find(x=>x[0]==k)[2]};
  el.onclick=e=>{const k=e.target.dataset.k;if(k){pick(k);show(k)}};pick(list[0][0])};
 chips('protos',PROTO,'psay');chips('joints',JOINT,'jsay');chips('fix',FIX);
