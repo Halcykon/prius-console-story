@@ -1,6 +1,6 @@
 # AI, three pennies and a Prius
 
-An interactive page about designing 3D printed trays for the armrest console of a 2018 Prius.
+An interactive page about designing 3D printed trays for the storage box under the armrest of a 2018 Prius.
 
 **See it here: https://halcykon.github.io/prius-console-story/**
 
@@ -8,6 +8,6 @@ An interactive page about designing 3D printed trays for the armrest console of 
 
 ## Credit
 
-The trays started as a remix of [4th Gen Prius Center Console Trays](https://www.printables.com/model/251780-4th-gen-prius-center-console-trays) by NorMakes, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: split into halves with sliding joints, finger grips, a front well, mesh walls, new sizes and new trays.
+The trays started as a remix of [4th Gen Prius Center Console Trays](https://www.printables.com/model/251780-4th-gen-prius-center-console-trays) by NorMakes, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: split into halves with sliding dovetail joints, finger grips, a front well, mesh walls, new sizes and new trays.
 
 The other measurement sources are listed at the bottom of the page.
