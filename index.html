@@ -136,7 +136,7 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <section data-k="v2b" id="s2"><span class="step">Step 2</span><h3>Adding a well</h3>
 <p class="take">A tall open bin in front, so I can see most of my stuff at a glance.</p>
 <p>I call it the well. It’s for sunglasses and bottles.</p>
-<blockquote><small>Me to Claude</small>Don’t raise the floor of the well for shorter things. That’s wasted space. I want to use all of the box and still keep everything organized and easy to grab.</blockquote>
+<blockquote><small>Me to Claude</small>I want to use all of the box and still keep everything organized and easy to grab.</blockquote>
 <ul><li><b>What stayed:</b> the diamond pattern in the walls. It saves filament.</li><li><b>What didn’t:</b> dropping L1 to save more. L2 sat on a ledge and a small frame, and I realized the lowest level would be unstable and rattle.</li></ul></section>
 
 <section data-k="v10" id="s3"><span class="step">Step 3</span><h3>L1 comes back</h3>
@@ -146,13 +146,13 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 
 <section data-k="p1" id="explore"><div class="phase"><h2>Exploring</h2><p>Get far away from the obvious answer, then work out how the parts fit together.</p></div>
 <span class="step">Step 4</span><h3>Weird ones</h3>
-<p class="take">I didn’t use any of them, but they helped me see that I really wanted trays.</p>
+<p class="take">I didn’t use any of them, but they helped me see that I prioritized space and stability.</p>
 <p>I got <a href="https://x.com/poteto/status/2132991639727849748">this prompt</a> from <a href="https://x.com/poteto">poteto</a>, an engineer at xAI.</p>
 <blockquote><small>Me to Claude</small>List the 10 most common ways people design organizers for a car’s console box, then ignore all of them. Build 5 rough prototypes that look nothing like those or each other, so I can borrow from the weird ones.</blockquote>
 <p>I particularly like <b>the drum</b> and <b>the bookshelf</b>. I thought they were very creative.</p>
 <div class="opts" id="protos"></div><p class="say" id="psay" aria-live="polite"></p>
-<p>Even though I didn’t take anything from these, they helped me solidify what I wanted from the trays:</p>
-<ul><li><b>Maximize the volume,</b> so no space is wasted.</li><li><b>Minimize rattling,</b> so my stuff isn’t shaken around while I drive.</li></ul></section>
+<p>They’re the weird ones, but they helped me see that I prioritized:</p>
+<ul><li><b>Space.</b> Use as much of the box as possible.</li><li><b>Stability.</b> Nothing rattles or gets shaken around while I drive.</li></ul></section>
 
 <section data-k="v11" id="s5"><span class="step">Step 5</span><h3>Locking the trays to the well</h3>
 <p class="take">It has to be snug, but still easy to take out.</p>
@@ -262,7 +262,7 @@ const CAP={now:['Final design','A well, three trays and an insert'],v1:['v1','Th
 p1:['The drum','Prototype'],p2:['The bookshelf','Prototype'],p3:['The amphitheater','Prototype'],p4:['The peg forest','Prototype'],p5:['The gondolas','Prototype'],
 v11:['v11','Slots all the way up'],v12:['v12','Wide channels'],v13:['v13','Snug, then loose'],strip:['Second test strip','155 mm tall, as wide as the box'],
 v14short:['v14','With the short L1'],v14:['v14','With the new L1'],v15:['v15','Sliding tray over two bins'],box:['The inside of the console','Solid: straight sides. See-through: what’s really there']};
-const PROTO=[['p1','Drum','You roll the section you want up to the opening. You’d only see about a quarter of your stuff at a time.'],['p2','Bookshelf','Tall slabs that stand up like books. You pull out the one you need. They might get stuck against the walls.'],['p3','Amphitheater','Every item gets its own pocket, cut to the right depth. Things have to be close to the size it was made for.'],['p4','Peg forest','A pegboard with posts you can move around. Stuff could slide when you brake.'],['p5','Gondolas','Bins that hang from rails, with the floor open. They’d probably swing while driving.']];
+const PROTO=[['p1','Drum','You roll the section you want up to the opening. You’d only see about a quarter of your stuff at a time.'],['p2','Bookshelf','Tall slabs that stand up like books. You pull out the one you need. They might get stuck against the walls.'],['p3','Amphitheater','Every item gets its own pocket, cut to the right depth. Things have to be close to the size it was made for.'],['p4','Peg forest','A pegboard with posts you can move around. Stuff could slide when you brake.'],['p5','Gondolas','Bins that hang from rails, with the floor open. They’d probably rattle while driving.']];
 const JOINT=[['v11','v11','The trays slide in slots that go all the way up. If you lift one end first, it tilts and can jam.'],['v12','v12','Wide channels, so L2 and L3 come out easily. But now they can rattle.'],['v13','v13','Snug when it’s all the way down, loose after you lift it about 10 mm. v14 uses this one.']];
 const FIX=[['v14short','Short L1'],['v14','New L1']];
 const BARS=[['2b',408],['v10',508],['v14',577],['v15',451],['Final design',623]];
@@ -342,16 +342,16 @@ const make=k=>made[k]??=(()=>{const g=new THREE.Group();for(const d of MODELS[k]
 const labels=[0,1,2,3,4,5].map(()=>{const l=document.createElement('span');l.className='lb';l.hidden=true;stage.append(l);return l});
 let t0=0,dirty=true,rest=false,hk='',h0=-1e9;
 hop=k=>{hk=k;h0=performance.now();dirty=true};
-const PLAY={v15:'Slide the tray',p1:'Roll the drum',p2:'Pull out a book',p5:'Drive over a bump'},word=k=>PLAY[k]||'Lift apart',
+const PLAY={v15:'Slide the tray',p1:'Roll the drum',p2:'Pull out a book'},word=k=>PLAY[k]||'Lift apart',
  land=e=>e<.55?1-(e/.55)**2:.14*(1-((e-.775)/.225)**2),
  turn=(o,a,y,z)=>{const c=Math.cos(a),n=Math.sin(a);o.rotation.x=a;o.position.y=y-(y*c-z*n);o.position.z+=z-(y*n+z*c)};
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h);cam.aspect=w/h;fit()};
 const fit=()=>{const lift=PLAY[cur]?(cur=='p2'?.35:0):+$('t').value/100,c=V(243,53,80+lift*(cur=='now'?75:45)),d=V(-.62,-.95,.72).normalize(),need=Math.max(350/cam.aspect*1.02,320)+lift*(cur=='now'?215:150);cam.position.copy(c).addScaledVector(d,need/2/Math.tan(14*Math.PI/180)+90);ctl.target.copy(c);cam.updateProjectionMatrix();ctl.update();dirty=true};
-show=k=>{if(k==cur)return;if(word(k)!=word(cur))$('t').value=0;cur=k;$('lift').firstElementChild.textContent=word(k);fit();$('cap').innerHTML=`${CAP[k][0]}<small>${CAP[k][1]}</small>`;$('lift').hidden=/^p[34]|strip|box/.test(k);$('lift').style.display=$('lift').hidden?'none':'';make(k);for(const q in made)made[q].visible=q==k;t0=still?-1e9:performance.now();dirty=true;rest=false};
+show=k=>{if(k==cur)return;if(word(k)!=word(cur))$('t').value=0;cur=k;$('lift').firstElementChild.textContent=word(k);fit();$('cap').innerHTML=`${CAP[k][0]}<small>${CAP[k][1]}</small>`;$('lift').hidden=/^p[345]|strip|box/.test(k);$('lift').style.display=$('lift').hidden?'none':'';make(k);for(const q in made)made[q].visible=q==k;t0=still?-1e9:performance.now();dirty=true;rest=false};
 $('t').oninput=fit;ctl.addEventListener('change',()=>dirty=true);
 const draw=now=>{requestAnimationFrame(draw);const a=(now-t0)/650,hh=still?0:Math.max(0,1-(now-h0)/1300),hs=hh?Math.sin(Math.PI*(1-hh))*(cur=='now'):0;if(!dirty&&rest&&!hh&&now-h0>1400)return;dirty=false;rest=a>1.9;const g=made[cur];if(!g)return;const v15=cur=='v15',sl=+$('t').value/100,lift=$('lift').hidden||PLAY[cur]?0:sl;
  g.children.forEach((o,i)=>{const e=Math.min(1,Math.max(0,a-i*.12)),q=e<1?land(e):0;o.position.x=v15&&!/bin/.test(o.userData.n)?120*sl:0;o.position.z=((cur=='now'?NOW:UP)[o.userData.n]||0)*lift*110+q*90+hs*(hk=='well'?(o.userData.n=='Well')*55:hk=='insert'?(o.userData.n=='Insert')*55:(SHOW[hk]?.[o.userData.n]||0)*(innerWidth<=760?42:70));
-  if(cur=='p1'&&i>0&&i<7)turn(o,sl*2*Math.PI,53,54);if(cur=='p2')o.position.z+=Math.max(0,1-Math.abs(sl*8-i-1))*85;if(cur=='p5'&&i)turn(o,Math.sin(sl*6*Math.PI+i*.5*Math.min(1,sl*9))*.3*Math.min(1,sl*9)*(sl<1),(o.userData.b.min.y+o.userData.b.max.y)/2,149)});
+  if(cur=='p1'&&i>0&&i<7)turn(o,sl*2*Math.PI,53,54);if(cur=='p2')o.position.z+=Math.max(0,1-Math.abs(sl*8-i-1))*85;});
  r.render(scene,cam);
  labels.forEach((l,i)=>{const o=g.children[i],n=o?.userData.n;l.hidden=!n;if(!n)return;l.textContent=n;const b=o.userData.b,p=V(n=='Real shape'?b.max.x-14:n=='Pens'?b.max.x:n=='Cards'?b.min.x+12:o.userData.c.x,n=='Insert'?b.max.y-20:/^(Sung|Card|Pen)/.test(n)?o.userData.c.y:b.min.y,/^(Ins|Sung|Card|Pen)/.test(n)?b.max.z:o.userData.c.z).add(o.position).project(cam);l.style.transform=`translate(${(p.x+1)/2*stage.clientWidth}px,${(1-p.y)/2*stage.clientHeight}px) translate(-50%,-50%)`})};
 new ResizeObserver(size).observe(stage);
