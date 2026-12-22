@@ -53,7 +53,7 @@ html{scroll-behavior:smooth}
 #menu{position:sticky;top:0;z-index:5;display:flex;gap:4px;height:48px;padding:0 max(calc(4vw - 10px),10px);background:var(--bg);border-bottom:1.5px solid var(--line);overflow-x:auto;scrollbar-width:none}
 #menu a{flex:none;display:flex;align-items:center;padding:0 10px;text-decoration:none;font-size:15px;font-weight:500;color:var(--mut);white-space:nowrap;box-shadow:inset 0 0 0 var(--ink)}
 #menu a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -4px 0 var(--field)}
-#stage{top:48px;height:calc(100vh - 48px)}
+.slot{position:sticky;top:48px;height:calc(100vh - 48px);background:var(--field)}#stage{position:absolute;inset:0;height:auto}
 [id]{scroll-margin-top:48px}
 h3{font-size:clamp(23px,2.3vw,28px);line-height:1.15;font-weight:800;margin:2px 0 8px;text-wrap:balance}
 h4{font-size:18px;line-height:1.3;margin:0 0 8px}
@@ -76,7 +76,7 @@ section .tl{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-
 #protos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#protos button{display:flex;flex-direction:column;align-items:center;padding:0 0 6px;overflow:hidden;font-size:13px;line-height:1.25}#protos img{height:auto;border-radius:0;margin-bottom:6px;pointer-events:none}#protos small{display:block;font-size:12px;font-weight:700;pointer-events:none}
 .wide .pull{max-width:20ch;margin-top:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:760px){.two,.two.photo{grid-template-columns:minmax(0,1fr)}#menu{padding:0 8px}#protos{grid-template-columns:repeat(3,minmax(0,1fr))}section[id]{scroll-margin-top:calc(max(44vh,300px) + 48px)}section.band,#top{scroll-margin-top:48px}.phase{margin-bottom:24px}main{display:flex;flex-direction:column}#stage{order:-1;height:44vh;min-height:300px;z-index:2}section{min-height:0;padding-block:36px}section:last-child{padding-bottom:60px}#cap{font-size:18px;left:16px;top:12px}#cap small{font-size:14px}#lift{left:16px;bottom:6px}.say{min-height:0}}
+@media(max-width:760px){.two,.two.photo{grid-template-columns:minmax(0,1fr)}#menu{padding:0 8px}#protos{grid-template-columns:repeat(3,minmax(0,1fr))}section[id]{scroll-margin-top:calc(max(44vh,300px) + 48px)}section.band,#top{scroll-margin-top:48px}.phase{margin-bottom:24px}main{display:flex;flex-direction:column}.slot{order:-1;height:44vh;min-height:300px;z-index:2}section{min-height:0;padding-block:36px}section:last-child{padding-bottom:60px}#cap{font-size:18px;left:16px;top:12px}#cap small{font-size:14px}#lift{left:16px;bottom:6px}.say{min-height:0}}
 </style></head><body>
 <nav id="menu" aria-label="Parts of the story"><a href="#top">Summary</a><a href="#first">First tries</a><a href="#explore">Exploring</a><a href="#measure">Measuring</a><a href="#final">Final design</a><a href="#learned">What I learned</a></nav>
 <main><div id="text">
@@ -85,7 +85,7 @@ section .tl{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-
 <dl class="sum"><div><dt>Problem</dt><dd>The box is deep and everything gets thrown in. It’s a jumbled mess and I have to dig for what I need.</dd></div>
 <div><dt>My role</dt><dd>I decided what it had to do, printed and measured in the car, and picked what to keep. Claude made the models and did the math.</dd></div>
 <div><dt>Tools</dt><dd>Claude, a Bambu P2S, PETG, a phone camera and three pennies.</dd></div>
-<div><dt>Result</dt><dd>15 versions later, a tall open bin and an insert for the tray the car came with. I haven’t tried them in the car yet.</dd></div></dl>
+<div><dt>Result</dt><dd>15 versions later, a tall open bin and an insert for the tray the car came with.</dd></div></dl>
 <p>What I keep in there:</p>
 <ul class="tags"><li>Sunglasses</li><li>Credit cards</li><li>Pens</li><li>Power bank</li><li>Chargers</li><li>Mints</li><li>Hand sanitizer</li></ul>
 <p class="note">It’s the center console box between the front seats of my 2018 Prius. You can spin the model. The bubbles are roughly what I asked Claude along the way.</p></section>
@@ -115,7 +115,7 @@ section .tl{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-
 <section data-k="p1" id="explore"><div class="phase"><h2>Exploring</h2><p>Get far away from the obvious answer, then work out how the parts fit together.</p></div>
 <span class="step">Step 4</span><h3>Weird ones</h3>
 <p class="take">Five weird versions first, then borrow the best parts.</p>
-<p>I got <a href="https://x.com/poteto/status/2132991639727849748">this prompt</a> from <a href="https://x.com/poteto">poteto</a>, an engineer at xAI, the company that makes Grok.</p>
+<p>I got <a href="https://x.com/poteto/status/2132991639727849748">this prompt</a> from <a href="https://x.com/poteto">poteto</a>, an engineer at xAI.</p>
 <blockquote><small>Me to Claude</small>List the 10 most common ways people design organizers for a car’s console box, then ignore all of them. Build 5 rough prototypes that look nothing like those or each other, so I can borrow from the weird ones.</blockquote>
 <p>I particularly like <b>the drum</b> and <b>the bookshelf</b>. I thought they were very creative.</p>
 <div class="opts" id="protos"></div><p class="say" id="psay" aria-live="polite"></p></section>
@@ -127,8 +127,11 @@ section .tl{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-
 <p>It took three tries:</p>
 <div class="opts" id="joints"></div><p class="say" id="jsay" aria-live="polite"></p></section>
 
+</div>
+<div class="slot" id="slot1"><div id="stage"><p id="cap" aria-live="polite"></p><label id="lift"><span>Lift apart</span><input id="t" type="range" min="0" max="100" value="0"></label></div></div></main>
+
 <section class="band" data-k="box" id="measure"><div class="in">
-<div class="two head"><div><div class="phase"><h2>Measuring</h2><p>The most fascinating part.</p></div>
+<div class="two head"><div><div class="phase"><h2>Measuring</h2><p>Who knew you could get accurate dimensions with a strip of plastic and some pennies?</p></div>
 <span class="step">Step 6</span><h3>Measuring it with coins</h3>
 <p class="take">A printed strip and three pennies turned one photo into a ruler.</p>
 <p>I had a hard time measuring the inside, because it’s deep and the walls lean out.</p>
@@ -140,7 +143,6 @@ section .tl{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-
 <figcaption>The first strip. The bars are the ruler. Blue is the gap between the strip and the wall, and it gets bigger as the box gets wider.</figcaption></figure>
 <div><h4>How it worked</h4><ol><li>I pushed the strip against one wall. It’s exactly <b>106 mm</b> wide.</li><li>I stacked pennies in the gap on the other side and took a photo.</li><li>Claude used <b>computer vision</b> to find the strip and the walls.</li><li>It knew the real size of the strip, so it could work out the gap at every bar from one picture.</li></ol>
 <h4>Was it right?</h4><ul><li>The photo alone said <b>4.0 mm</b> at the floor.</li><li>Three pennies is <b>4.6 mm</b>.</li></ul></div></div>
-<p class="pull">I thought it was really cool to use coins.</p>
 <div class="two"><div><h4>The gap at each height</h4><div id="gap"><div class="opts"><button id="g-old" aria-pressed="true">First trays</button><button id="g-new" aria-pressed="false">v14</button></div>
 <svg id="gs" viewBox="0 0 440 210" role="img" aria-label="Cross-section of the box with a tray inside, and the gap beside it filled with pennies"></svg>
 <output id="go" for="gz"></output><p id="gt" style="margin:0 0 6px"></p>
@@ -149,6 +151,7 @@ section .tl{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-
 <p><b>The height worked the same way.</b> I took photos of the strip standing under the factory tray, and Claude figured out where the camera was to estimate how much room was left. That’s how we got to 155 mm.</p>
 </div></section>
 
+<main><div>
 <section data-k="box"><span class="step">Step 7</span><h3>It’s not really a box</h3>
 <p class="take">It’s 10 mm wider at the top of the trays than at the floor.</p>
 
@@ -170,7 +173,7 @@ section .tl{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-
 <div class="opts" id="fix"></div></section>
 
 <section data-k="v15" id="s9"><span class="step">Step 9</span><h3>Starting completely fresh</h3>
-<p class="take">I tried a whole new design and didn’t use it.</p>
+<p class="take">I tried a whole new design but didn’t use it.</p>
 <p>I asked Claude how it would design this if we started over, for the three things I use most: sunglasses, credit cards and pens. That was v15. Try the slider.</p>
 <ul><li>A printed tray that slides, instead of the factory one.</li><li>Two bins under it, front and rear.</li></ul>
 <p class="pull">It felt like it was basically a deeper tray.</p>
@@ -184,11 +187,11 @@ section .tl{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-
 <figure><img style="max-height:300px;object-fit:cover" src="strip-in-tray.jpg" alt="Orange test strip lying in the black factory tray"><figcaption>I used the first strip to size the insert too. One penny fit lengthwise, none on the side.</figcaption></figure>
 <p>Next is trying the well and the insert in the car.</p></section>
 </div>
-<div id="stage"><p id="cap" aria-live="polite"></p><label id="lift"><span>Lift apart</span><input id="t" type="range" min="0" max="100" value="0"></label></div></main>
+<div class="slot" id="slot2"></div></main>
 
 <div class="wide" id="learned"><h2>What I learned</h2>
 <div class="two"><p class="pull">It’s incredible how much Claude can help with redesign, and with measuring without specialized tools.</p>
-<div><h3>What I’ll do from now on</h3><ol class="learn"><li><b>Print test strips</b>They check the size before I print the whole thing.</li><li><b>Measure with pennies</b>They work for gaps that are hard to reach.</li></ol></div></div>
+<div><h3>What I’ll do from now on</h3><ol class="learn"><li><b>Print test strips</b>They check the size before I print the whole thing.</li><li><b>Measure with pennies (or any other standardized household objects)</b>They work for gaps that are hard to reach.</li></ol></div></div>
 <div class="two extra"><div><h3>How much filament</h3>
 <div class="bars" id="bars"></div>
 <p class="note">These are estimates from the 3D models, in PETG. The well and insert are only 165 g because they’re not a full set. If I add L1, L2 and L3, it’s 623 g, which is the most of any version here. The first version isn’t on the chart because its L3 was modeled almost solid.</p></div>
@@ -217,6 +220,10 @@ const JOINT=[['v11','v11','The trays slide in slots that go all the way up. If y
 const FIX=[['v14short','Short L1'],['v14','New L1']];
 const BARS=[['2b',408],['v10',508],['v14',577],['v15',451],['Well and insert',165],['…plus L1, L2, L3',623,165]];
 $('bars').innerHTML=BARS.map(([n,g,own])=>`<span>${n}</span><i class="${n[0]=='W'||own?'on':''}" style="width:${g/6.23}%">${own?`<s style="width:${100-own/g*100}%"></s><u>${g} g</u>`:g+' g'}</i>`).join('');
+
+/* one 3D view, shown above or below the measuring section */
+const dock=()=>{const b=$('measure').getBoundingClientRect(),to=$(b.top+b.bottom<innerHeight?'slot2':'slot1');if($('stage').parentNode!=to)to.append($('stage'))};
+addEventListener('scroll',dock,{passive:true});addEventListener('resize',dock);dock();
 
 /* menu */
 const links=[...document.querySelectorAll('#menu a')],mark=()=>{let c=links[0];for(const a of links)if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.6)c=a;
