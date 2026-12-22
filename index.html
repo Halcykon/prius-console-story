@@ -61,7 +61,7 @@ section .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.tag
 .band{--bg:#0f5a63;--ink:#fff;--mut:#cfe4e6;--line:#4a868d;--deep:#a5e4eb;--field:#f58a1f;--copper:#e39a6f;position:relative;z-index:3;width:100vw;background:var(--bg);color:var(--ink);display:block;padding-block:clamp(48px,7vw,96px)}
 .in{max-width:1180px;margin:auto}
 .beat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:24px clamp(32px,6vw,88px);align-items:center;padding-block:clamp(36px,4.5vw,64px);border-top:1.5px solid var(--line)}.beat.top{border:0;padding-top:0;align-items:end}.beat:last-child{padding-bottom:0}.beat>*,.beat>*>:last-child{margin-bottom:0}.beat>figure{margin-top:0}.beat>figure .opts{margin-top:14px}
-.beat h3{font-size:clamp(28px,3vw,40px);line-height:1.08;margin-bottom:14px}.beat:not(.top)>div:first-child>p:not(.pull){font-size:19px}.beat .pull{font-size:26px}.beat .note{font-style:italic;font-size:15px;line-height:1.45;color:var(--mut);max-width:none;margin:0 12px 0 0}.beat.top blockquote{max-width:none;width:auto;margin:24px 12px 16px 0}
+.beat h3{font-size:clamp(28px,3vw,40px);line-height:1.08;margin-bottom:14px}.beat:not(.top)>div:first-child>p:not(.pull){font-size:19px}.beat .pull{font-size:26px}.beat .note{font-style:italic;font-size:15px;line-height:1.45;color:var(--mut);max-width:none;margin:0 12px 0 0}.beat.top{grid-template-columns:minmax(0,1fr)}.ask1{max-width:560px;padding-top:24px}.beat.top blockquote{max-width:none;width:auto;font-size:19px;margin:0 12px 16px 0}
 .beat h3 i{display:block;font-style:normal;font-size:clamp(44px,4.6vw,64px);line-height:1;color:var(--field);margin-bottom:10px}.beat .at{margin-top:22px;grid-template-columns:minmax(0,150px) minmax(0,1fr)}.beat .pull{margin:18px 0}.beat blockquote{margin-top:24px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px)}
 .big{font-size:16px;line-height:1.45;color:var(--mut)}.big b{display:block;font-size:24px;line-height:1.2;font-weight:800;color:var(--ink);margin-bottom:4px}
@@ -169,8 +169,8 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <section class="band" data-k="box" id="measure"><div class="in">
 <div class="beat top"><div><div class="phase"><h2>Measuring</h2><p>Who knew you could get accurate dimensions with a strip of plastic and some pennies?</p></div>
 <span class="step">Step 6</span><h3>Measuring it with coins</h3>
-<p>I had a hard time measuring the inside, because it’s deep and the walls lean out.</p></div>
-<div><blockquote><small>Me to Claude</small>The console is a deep box and it’s hard to measure the inside. What are other ways to get an accurate number down there? Be creative. I want it accurate to 0.01 mm.</blockquote>
+<p>I had a hard time measuring the inside, because it’s deep and the walls lean out.</p>
+<div class="ask1"><blockquote><small>Me to Claude</small>The console is a deep box and it’s hard to measure the inside. What are other ways to get an accurate number down there? Be creative. I want it accurate to 0.01 mm.</blockquote>
 <p class="note">This prompt was also inspired by <a href="https://x.com/poteto">poteto</a>. The goal wasn’t to actually get to 0.01 mm. It was to push the limits of AI and make it really think about how to solve the problem.</p></div></div>
 <div class="beat"><div><h3><i>1</i>Start with things I know the size of</h3>
 <p>A printed strip that’s exactly <b>106 mm</b> wide, and some pennies.</p></div>
