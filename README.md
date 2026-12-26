@@ -8,7 +8,7 @@ An interactive page about designing 3D printed trays for the storage box under t
 
 ## Printer side trays
 
-`printer-trays/` is a second page about two brackets that hang printed trays on the side of a Bambu Lab P2S. See it here: https://halcykon.github.io/prius-console-story/printer-trays/
+`printer-trays/` is a second page, "Left hanging". It shows how two printed brackets let me reuse parts I had already printed, a lattice well basket and tray L1-A, by hanging them on the side of a Bambu Lab P2S. The hook profile is based on [Printer side storage](https://makerworld.com/en/models/649888-printer-side-storage) on MakerWorld. See it here: https://halcykon.github.io/prius-console-story/printer-trays/
 
 ## Print files
 
