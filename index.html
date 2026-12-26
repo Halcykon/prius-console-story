@@ -106,9 +106,12 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:760px){.dl li{grid-template-columns:minmax(0,1fr)}section .tl{grid-template-columns:repeat(3,minmax(0,1fr))}.qa>div{grid-template-columns:minmax(0,1fr)}.two,.beat{grid-template-columns:minmax(0,1fr)}#menu{padding:0 8px}section[id]{scroll-margin-top:calc(max(38vh,270px) + 48px)}section.band,#top{scroll-margin-top:48px}.phase{margin-bottom:24px}.cols{display:flex;flex-direction:column}.slot{order:-1;height:38vh;min-height:270px;z-index:2}section{min-height:0;padding-block:36px}section:last-child{padding-bottom:60px}#cap{font-size:18px;left:16px;top:10px;max-width:47%}#cap small{font-size:14px;line-height:1.25}#lift{left:16px;bottom:6px}.say{min-height:0}}
 .shots{columns:3 260px;column-gap:18px;margin:22px 0}.shots figure{break-inside:avoid;margin:0 0 18px}#v16 blockquote{margin-left:0}section .tl a{display:block;text-decoration:none;font-size:14px;line-height:1.3}
+#v16 .shots,#next .shots{columns:2 200px}#quests>summary{cursor:pointer;font-size:22px;font-weight:800;padding:32px max(4vw,20px);border-top:1.5px solid var(--line)}
+blockquote.them{align-self:flex-start;margin-left:12px;margin-right:auto;background:#e9e4df;color:#1d1715;transform-origin:0 100%}blockquote.them::before{right:auto;left:-8px;background:#e9e4df;border-radius:0 0 16px 0/0 0 14px 0}blockquote.them::after{right:auto;left:-26px;border-radius:0 0 11px 0}blockquote.them small{right:auto;left:14px}
+.band .ask1 blockquote.them{margin:36px auto 18px 12px}
 </style></head><body>
 <a class="skip" href="#main">Skip to the story</a>
-<nav id="menu" aria-label="Parts of the story"><a href="#top">Summary</a><a href="#first">First tries</a><a href="#explore">Exploring</a><a href="#measure">Measuring</a><a href="#final">Narrowing down</a><a href="#v16">Version 16</a><a href="#questions">Questions</a><a href="#learned">What I learned</a><a href="#files">Download</a></nav>
+<nav id="menu" aria-label="Parts of the story"><a href="#top">Summary</a><a href="#first">First tries</a><a href="#explore">Exploring</a><a href="#measure">Measuring</a><a href="#final">Version 14</a><a href="#v16">Version 16</a><a href="#next">Next</a><a href="#learned">What I learned</a><a href="#files">Download</a></nav>
 <main id="main"><div class="cols"><div id="text">
 <section data-k="now" id="top"><h1>3 pennies and a Prius</h1>
 <p class="sub">I co-designed 3D printed trays with Claude for the storage box under my car’s armrest, and measured it with pennies and a photo.</p>
@@ -117,43 +120,36 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <div><dt>Tools</dt><dd>Claude, a Bambu P2S, PETG, a phone camera and three pennies.</dd></div>
 <div><dt>Result</dt><dd>16 versions later, a tall open bin, a top basket on two legs and an insert for the tray the car came with.</dd></div></dl>
 <p>What I keep in there. Pick one to see where it goes:</p>
-<ul class="tags"><li><button data-go="well">Sunglasses</button></li><li><button data-go="insert">Credit cards</button></li><li><button data-go="insert">Pens</button></li><li><button data-go="L3">Mints</button></li><li><button data-go="L1">Power bank</button></li><li><button data-go="L1">Chargers</button></li><li><button data-go="L1">USB cords</button></li><li><button data-go="L1">Tickets</button></li><li><button data-go="tall">Hand sanitizer</button></li></ul>
+<ul class="tags"><li><button data-go="well">Sunglasses</button></li><li><button data-go="insert">Credit cards</button></li><li><button data-go="insert">Pens</button></li><li><button data-go="insert">Mints</button></li><li><button data-go="basket">Power bank</button></li><li><button data-go="basket">Chargers</button></li><li><button data-go="basket">USB cords</button></li><li><button data-go="basket">Tickets</button></li><li><button data-go="floor">Hand sanitizer</button></li></ul>
 <p id="where" aria-live="polite"></p>
 <p class="note">It’s the center console box between the front seats of my 2018 Prius. You can spin the model. The bubbles are roughly what I asked Claude along the way.</p></section>
 
-<section class="line ask" data-k="now"><h2>What I was trying to figure out</h2>
-<details><summary>Why 3 trays?</summary><p>Is this the best layout for what I need?</p></details>
-<details><summary>How do I reach in with one arm and take out what I need?</summary><p>Which items do I need to get to easily, and which ones can sit deeper in the box because I don’t take them out often?</p></details>
-<details><summary>How does the height of each tray limit what I can put in it?</summary><p>This one is tied to 3 trays. More trays means each one is shorter, so what still fits, and what needs its own spot?</p></details>
-<details><summary>What items should be stored vertically, and what should be stored horizontally?</summary><p>Some things can stand up and some have to lie flat. Which way takes up less room, and which way is easier to see and grab?</p></details>
-<details><summary>How do I maximize the space?</summary><p>The box is deep and the walls aren’t straight. How do I use the corners and the height without making things harder to reach?</p></details>
-<details><summary>How do I save on filament?</summary><p>Every wall and extra tray uses more plastic. What can I leave out and still have it be sturdy and not rattle?</p></details></section>
-
 <section class="line" data-k="now" id="changed"><h2>How it changed</h2>
 <p>Pick one to see it in 3D.</p>
-<ol class="tl"><li><button data-k="v1" aria-pressed="false"><img src="thumb-v1.webp" width="480" height="360" alt="" loading="lazy"><b>v1</b>Three stacked trays</button></li><li><button data-k="v2b" aria-pressed="false"><img src="thumb-v2b.webp" width="480" height="360" alt="" loading="lazy"><b>2b</b>A well in front</button></li><li><button data-k="v10" aria-pressed="false"><img src="thumb-v10.webp" width="480" height="360" alt="" loading="lazy"><b>v10</b>L1 comes back</button></li><li><button data-k="v11" aria-pressed="false"><img src="thumb-v11.webp" width="480" height="360" alt="" loading="lazy"><b>v11</b>Trays lock to the well</button></li><li><button data-k="v14" aria-pressed="false"><img src="thumb-v14.webp" width="480" height="360" alt="" loading="lazy"><b>v14</b>Follows the walls</button></li><li><button data-k="v15" aria-pressed="false"><img src="thumb-v15.webp" width="480" height="360" alt="" loading="lazy"><b>v15</b>Starting over</button></li><li><button data-k="now" aria-pressed="true"><img src="thumb-now.webp" width="480" height="360" alt="" loading="lazy"><b>v14</b>Well, trays and insert</button></li><li><a href="#v16"><img src="thumb-v16.webp" width="480" height="360" alt="" loading="lazy"><b>v16</b>On legs</a></li></ol></section>
+<ol class="tl"><li><button data-k="v1" aria-pressed="false"><img src="thumb-v1.webp" width="480" height="360" alt="" loading="lazy"><b>v1</b>Three stacked trays</button></li><li><button data-k="v2b" aria-pressed="false"><img src="thumb-v2b.webp" width="480" height="360" alt="" loading="lazy"><b>2b</b>A well in front</button></li><li><button data-k="v10" aria-pressed="false"><img src="thumb-v10.webp" width="480" height="360" alt="" loading="lazy"><b>v10</b>L1 comes back</button></li><li><button data-k="v14" aria-pressed="false"><img src="thumb-v14.webp" width="480" height="360" alt="" loading="lazy"><b>v14</b>Follows the walls</button></li><li><button data-k="v14full" aria-pressed="false"><img src="thumb-now.webp" width="480" height="360" alt="" loading="lazy"><b>v14</b>Well, trays and insert</button></li><li><button data-k="now" aria-pressed="true"><img src="thumb-v16.webp" width="480" height="360" alt="" loading="lazy"><b>v16</b>On legs</button></li></ol></section>
 
 <section data-k="v1" id="first"><div class="phase"><h2>First tries</h2><p>Start from something that exists, print a piece, and see what’s wrong with it.</p></div>
 <span class="step">Step 1</span><h3>Three stacked trays</h3>
 <p class="take">I started from someone else’s trays and got rid of the glue.</p>
 <p>I used <a href="https://www.printables.com/model/251780-4th-gen-prius-center-console-trays">NorMakes’ trays from Printables</a> and changed two things:</p>
 <ul><li><b>Dovetail joints.</b> Each tray prints as two halves that slide together with no glue.</li><li><b>Finger grips.</b> They make the trays easier to lift out.</li></ul>
+<p>I kept three, because shallow trays keep small things from piling up.</p>
 <p>The trays are L1, L2 and L3, from the bottom up. I printed L1 first.</p>
 <blockquote><small>Me to Claude</small>L1 fits perfectly, but the compartments don’t work for what I keep in here, like sunglasses, a power bank and a hand sanitizer bottle.</blockquote></section>
 
 <section data-k="v2b" id="s2"><span class="step">Step 2</span><h3>Adding a well</h3>
 <p class="take">A tall open bin in front, so I can see most of my stuff at a glance.</p>
-<p>I call it the well. It’s for sunglasses and bottles.</p>
+<p>I call it the well. It’s for sunglasses and bottles: tall things stand up, so they take less floor.</p>
 <blockquote><small>Me to Claude</small>I want to use all of the box and still keep everything organized and easy to grab.</blockquote>
 <ul><li><b>What stayed:</b> the diamond pattern in the walls. It saves filament.</li><li><b>What didn’t:</b> dropping L1 to save more. L2 sat on a ledge and a small frame, and I realized the lowest level would be unstable and rattle.</li></ul></section>
 
-<section data-k="v10" id="s3"><span class="step">Step 3</span><h3>L1 comes back</h3>
+<section data-k="v10" id="s3"><h3>L1 comes back</h3>
 <p class="take">The box gets wider toward the top. The trays didn’t.</p>
 <p>L1 was always fine, so v10 has it again, under L2 and L3. The problem was higher up, where the trays were too narrow and there was still room above them.</p>
 <ul><li>All three layers went to 48 mm.</li><li>I asked for a test strip as tall as the stack, so I could check the size without printing everything.</li></ul></section>
 
-<section data-k="p1" id="explore"><div class="phase"><h2>Exploring</h2><p>Get far away from the obvious answer, then work out how the parts fit together.</p></div>
-<span class="step">Step 4</span><h3>Weird ones</h3>
+<section data-k="p1" id="explore"><div class="phase"><h2>Exploring</h2><p>Get far away from the obvious answer.</p></div>
+<span class="step">Step 3</span><h3>Weird ones</h3>
 <p class="take">None of them made it into the final design.</p>
 <p>I got <a href="https://x.com/poteto/status/2132991639727849748">this prompt</a> from <a href="https://x.com/poteto">poteto</a>, an engineer at xAI.</p>
 <blockquote><small>Me to Claude</small>List the 10 most common ways people design organizers for a car’s console box, then ignore all of them. Build 5 rough prototypes that look nothing like those or each other, so I can borrow from the weird ones.</blockquote>
@@ -162,22 +158,18 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <p>They’re the weird ones, but they helped me see that I prioritized:</p>
 <ul><li><b>Space.</b> Use as much of the box as possible.</li><li><b>Stability.</b> Nothing rattles or gets shaken around while I drive.</li></ul></section>
 
-<section data-k="v11" id="s5"><span class="step">Step 5</span><h3>Locking the trays to the well</h3>
-<p class="take">It has to be snug, but still easy to take out.</p>
-<p>I wanted L1, L2 and L3 to connect to the well with dovetail joints too, so the whole thing stays put.</p>
-<blockquote><small>Me to Claude</small>If the trays lock into the well, L2 and L3 will be hard to take out. I want them snug so nothing rattles, but I still want to lift them out easily to get to what’s underneath.</blockquote>
-<p>It took three tries:</p>
-<div class="opts" id="joints"></div><p class="say" id="jsay" aria-live="polite"></p></section>
-
 </div>
 <div class="slot" id="slot1"><div id="stage"><p id="cap" aria-live="polite">Loading the 3D model…</p><noscript><style>#cap,#lift{display:none!important}</style></noscript><label id="lift"><span>Lift apart</span><input id="t" type="range" min="0" max="100" value="0"></label></div></div></div>
 
 <section class="band" data-k="box" id="measure"><div class="in">
 <div class="beat top"><div><div class="phase"><h2>Measuring</h2><p>Who knew you could get accurate dimensions with a strip of plastic and some pennies?</p></div>
-<span class="step">Step 6</span><h3>Measuring it with coins</h3>
-<p>I had a hard time measuring the inside, because it’s deep and the walls lean out.</p>
+<span class="step">Step 4</span><h3>Measuring it with coins</h3>
+<p>I didn’t like that the trays were rattling. And I noticed that the higher up I went, the more width there was. So I needed real numbers.</p>
+<p>The inside was hard to measure, because it’s deep and the walls lean out.</p>
 <div class="ask1"><blockquote><small>Me to Claude</small>The console is a deep box and it’s hard to measure the inside. What are other ways to get an accurate number down there? Be creative. I want it accurate to 0.01 mm.</blockquote>
-<p class="note">This prompt was also inspired by <a href="https://x.com/poteto">poteto</a>. The goal wasn’t to actually get to 0.01 mm. It was to push the limits of AI and make it really think about how to solve the problem.</p></div></div></div>
+<blockquote class="them"><small>Claude, summarized</small>Get creative with things you already know the size of. Print a strip of a known width, stack coins in the gap beside it, and take a photo. A penny is 1.52 mm thick, so it works as a ruler.</blockquote>
+<p class="note">This prompt was also inspired by <a href="https://x.com/poteto">poteto</a>. The goal wasn’t to actually get to 0.01 mm. It was to push the limits of AI and make it really think about how to solve the problem.</p></div>
+</div></div>
 <div class="beat"><div><h3><i>1</i>Start with things I know the size of</h3>
 <p>A printed strip that’s exactly <b>106 mm</b> wide, and some pennies.</p></div>
 <div class="big"><b id="pn">1.52 mm</b><span id="pt" aria-live="polite">How thick a penny is. It’s the same every time, so it works as a ruler.</span><div id="coins"><div id="stack" aria-hidden="true"><i></i></div><button id="add">Add a penny</button></div></div></div>
@@ -197,7 +189,7 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 </div></section>
 
 <div class="cols"><div>
-<section data-k="box"><span class="step">Step 7</span><h3>It’s not really a box</h3>
+<section data-k="box"><h3>It’s not really a box</h3>
 <p class="take">It’s 10 mm wider at the top of the trays than at the floor.</p>
 
 <dl class="nums"><div><dt>1.8°</dt><dd>How much each side wall leans out. You can barely see it.</dd></div>
@@ -209,33 +201,17 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <li><b>Width near the top:</b> against <a href="https://makerworld.com/en/models/708102-prius-prime-console-tray">the Prius Prime console tray on MakerWorld</a>.</li>
 <li><b>Factory tray:</b> against <a href="https://makerworld.com/en/models/1086714-toyota-prius-center-extra-tray">the center extra tray</a>, also on MakerWorld.</li></ul></section>
 
-<section data-k="v14short" id="final"><div class="phase"><h2>Narrowing it down</h2><p>Fix the mistakes and try starting over.</p></div>
-<span class="step">Step 8</span><h3>Wait, why is L1 so short?</h3>
-<p class="take">The 3D view showed a mistake that Claude’s checks missed.</p>
-<p>v14 is 155 mm tall and follows the angle of the walls. But L1 stopped way before the back.</p>
-<blockquote><small>Me to Claude</small>Why is L1 so short in the 3D view? The one I printed goes all the way to the back and fits the slope perfectly. Is there a mistake here?</blockquote>
-<p>There was. Claude only used the front half of my L1. It had checked that nothing overlapped, but not that there was a big empty space back there. So it made a new L1.</p>
-<div class="opts" id="fix"></div></section>
-
-<section data-k="v15" id="s9"><span class="step">Step 9</span><h3>Starting completely fresh</h3>
-<p class="take">I tried a whole new design but didn’t use it.</p>
-<p>I wanted to see if Claude would:</p>
-<ul><li>Come up with something new that I liked and could use.</li><li>Think outside the box.</li><li>Spot any blind spots I had.</li></ul>
-<p>So I asked how it would design this from scratch, for the three things I use most: sunglasses, credit cards and pens. That was v15. Try the slider.</p>
-<ul><li>A printed tray that slides, instead of the factory one.</li><li>Two bins under it, front and rear.</li></ul>
-<p class="pull">It felt like it was basically a deeper tray.</p>
-<p>The bins didn’t add much to the organization and could just be empty space. So I never printed it.</p></section>
-
-<section data-k="now" id="s10"><span class="step">Step 10</span><h3>Back to the well</h3>
-<p class="take">Keep the factory tray and make it work better.</p>
-<blockquote><small>Me to Claude</small>Let’s go back to the v14 design, with the well and the trays, and add an insert for the factory tray.</blockquote>
-<ul><li><b>Insert:</b> cards and pens, inside the factory tray.</li><li><b>Well:</b> tall things, like sunglasses and hand sanitizer, in front.</li><li><b>L2 and L3:</b> smaller things, like mints, behind the well.</li><li><b>L1:</b> things I rarely take out, like USB cords, power banks, chargers and tickets.</li></ul>
+<section data-k="v14full" id="final"><div class="phase"><h2>Fitting the walls</h2><p>Put the measurements to work.</p></div>
+<span class="step">Step 5</span><h3>Version 14</h3>
+<p class="take">155 mm tall, and it follows the angle of the walls.</p>
+<p>A well in front, three trays behind it, and an insert for the tray the car came with. The trays lock into the well, snug enough not to rattle and loose once you lift them.</p>
 <figure><svg viewBox="-1 -1 148 109" role="img" aria-label="Top view of the insert, 146 by 107 mm: a pen channel along one side, a card spot and an open spot along the other" style="width:100%;max-width:440px;display:block"><rect width="146" height="107" rx="4" fill="#8a6a45"/><rect x="1.6" y="48.4" width="89" height="57" rx="3" fill="#f5cf9c"/><text x="46.1" y="75.9" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d1715">Cards</text><text x="46.1" y="84.4" text-anchor="middle" font-size="6" fill="#1d1715">89 × 57 mm</text><rect x="92.2" y="48.4" width="52.2" height="57" rx="3" fill="#f5cf9c"/><text x="118.30000000000001" y="75.9" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d1715">Open</text><text x="118.30000000000001" y="84.4" text-anchor="middle" font-size="6" fill="#1d1715">52 × 57 mm</text><rect x="1.6" y="1.6" width="142.8" height="45.2" rx="3" fill="#f5cf9c"/><text x="73.0" y="23.200000000000003" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d1715">Pens</text><text x="73.0" y="31.700000000000003" text-anchor="middle" font-size="6" fill="#1d1715">45 mm wide, open at both ends</text></svg><figcaption>The insert from above. It’s 107 × 146 mm and 20 mm tall.</figcaption></figure>
 <figure><img style="max-height:300px;object-fit:cover" src="strip-in-tray.jpg" width="860" height="1200" loading="lazy" alt="Orange test strip lying in the black factory tray"><figcaption>I used the first strip to size the insert too. One penny fit lengthwise, none on the side.</figcaption></figure><figure class="at"><svg class="loc" viewBox="0 0 240 365" role="img" aria-label="Drawing of the console box seen from behind. The strip lies in the factory tray, at the top of the console toward the back."><polygon points="12,218 113,193 211,316 110,341" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><polygon points="12,218 110,341 124,262 122,200 6,54" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><polygon points="113,193 211,316 232,235 234,172 118,26" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><polygon points="12,218 113,193 118,26 6,54" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><polygon points="59,145 164,120 230,203 126,229" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-width="1.6"/><polygon points="59,126 164,100 230,183 126,209" fill="none" stroke="currentColor" stroke-width="1.6"/><polyline points="59,145 59,126" fill="none" stroke="currentColor" stroke-width="1.6"/><polyline points="164,120 164,100" fill="none" stroke="currentColor" stroke-width="1.6"/><polyline points="230,203 230,183" fill="none" stroke="currentColor" stroke-width="1.6"/><polyline points="126,229 126,209" fill="none" stroke="currentColor" stroke-width="1.6"/><polyline points="116,136 174,209" fill="none" stroke="#f68b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="68,148 163,125" fill="none" stroke="#f68b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="88,172 183,149" fill="none" stroke="#f68b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="107,197 202,173" fill="none" stroke="#f68b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="126,221 221,197" fill="none" stroke="#f68b1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="2" y="17" font-size="20" font-weight="700" fill="currentColor">Front of the car</text><text x="160" y="353" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">Back</text></svg><figcaption>The factory tray sits at the top of the console, toward the back.</figcaption></figure></section>
-</div>
-<div class="slot" id="slot2"></div></div>
 
-<div class="wide" id="v16"><span class="step">Step 11</span><h2>Version 16: a basket on legs</h2>
+<section data-k="build" id="v16"><div class="phase"><h2>Simplifying</h2><p>Print it, use it, and take out what isn’t needed.</p></div>
+<span class="step">Step 6</span><h3>Version 16: a basket on legs</h3>
+<p>Put it together one step at a time:</p>
+<div class="opts" id="steps"><button data-s="0" aria-pressed="false">1. Well</button><button data-s="1" aria-pressed="false">2. First leg</button><button data-s="2" aria-pressed="false">3. Second leg</button><button data-s="3" aria-pressed="false">4. Top basket</button><button data-s="4" aria-pressed="false">5. Factory tray</button><button data-s="5" aria-pressed="false">6. Items</button></div>
 <p class="take">Testing real prints made me realize I didn’t need three trays.</p>
 <p>When I put the well in, my biggest item, the hand sanitizer bottle, still wouldn’t fit in the bottom tray. The top tray, the well and the factory tray would organize most of my things, so I left the rest of the box for bulk and miscellaneous items.</p>
 <ul><li><b>Less digging.</b> I didn’t want to go through two trays to reach my things.</li>
@@ -248,26 +224,44 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <p>Because the dimensions fit so well, I had no problems with stability. On the table it was very flimsy, but in the car I was impressed that it didn’t rattle at all.</p>
 <p class="note">The photos show the first legs I printed, which I kept so I wouldn’t waste them. The download below has the newer pair that locks together, which I haven’t tried in my car.</p>
 <div class="shots"><figure><img src="v16-legs.jpg" width="1200" height="1165" loading="lazy" alt="Mint green top basket resting on two thin legs"><figcaption>The top basket sits in cups on the legs.</figcaption></figure><figure><img src="v16-parts.jpg" width="1200" height="1108" loading="lazy" alt="The top basket on its legs next to the dark well, the factory tray and its insert"><figcaption>All the parts, with the factory tray and insert in front.</figcaption></figure><figure><img src="v16-empty.jpg" width="1200" height="746" loading="lazy" alt="The legs and the well in the empty console box"><figcaption>In the car: the well in front, the leg frame behind it.</figcaption></figure><figure><img src="v16-bottle.jpg" width="802" height="1200" loading="lazy" alt="A hand sanitizer bottle lying on the console floor between the legs"><figcaption>With the middle trays gone, a bottle can lie underneath.</figcaption></figure><figure><img src="v16-loaded.jpg" width="1200" height="1113" loading="lazy" alt="The loaded basket and well beside the factory tray holding pens and mints"><figcaption>Everything in its place.</figcaption></figure><figure><img src="v16-in-car.jpg" width="738" height="1200" loading="lazy" alt="The console seen from above, with the factory tray over the basket and well"><figcaption>I can see the basket, the well and my tray all at the same time.</figcaption></figure></div>
-<h3>What I would still change</h3>
+</section>
+
+<section data-k="now" id="next"><span class="step">Step 7</span><h3>Still iterating</h3>
+<p class="take">What I would still change.</p>
 <ul><li><b>Tight joints.</b> The top basket is hard to lift off the well with one hand.</li>
 <li><b>Middle grip.</b> Its flat top printed with loose strands, and it doesn’t work well as a handle.</li>
 <li><b>The back.</b> Next time I want the top tray to go all the way back, fully flush.</li></ul>
-<h3>Next iteration: not yet printed</h3>
+<h4>Next iteration: not yet printed</h4>
 <p>I’ll probably never truly finish. There’s always something to iterate on.</p>
 <ul><li><b>Front grip.</b> A finger hold on the wall that meets the well.</li>
 <li><b>Looser joints.</b> 0.2 mm more room on each side, so it should lift off more easily.</li>
 <li><b>Middle grip.</b> Its flat top is 20 mm instead of 40 mm, to cut down the loose strands. The bar above it is thinner too.</li></ul>
-<div class="shots"><figure><img src="v16-strands.jpg" width="1200" height="752" loading="lazy" alt="Loose strands of filament hanging under the flat top of the middle grip"><figcaption>The loose strands under the middle grip.</figcaption></figure></div></div>
+<div class="shots"><figure><img src="v16-strands.jpg" width="1200" height="752" loading="lazy" alt="Loose strands of filament hanging under the flat top of the middle grip"><figcaption>The loose strands under the middle grip.</figcaption></figure></div></section>
 
-<div class="wide" id="questions"><h2>Questions I kept asking</h2>
-<div class="qa">
-<div id="q1"><h3>Why 3 trays?</h3><div><p class="take">Shallow trays keep small things from piling up.</p><p>The design I started from had three, so I kept it. (Version 16 ended up with just one top basket: see <a href="#v16">step 11</a>.) Two trays would be about 78 mm each and fit bigger things, with one less to lift out. But small stuff would end up in a pile again.</p><svg viewBox="0 0 400 198" role="img" aria-label="Heights to scale, all 155 mm in total: three trays of 48, 50 and 57 mm, two trays of about 78 mm, and one well"><rect x="4" y="122" width="112" height="46" rx="2" fill="#b9b2ad"/><text x="60" y="150.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1715">L1, 48 mm</text><rect x="4" y="72" width="112" height="48" rx="2" fill="#d9b384"/><text x="60" y="101.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1715">L2, 50 mm</text><rect x="4" y="15" width="112" height="55" rx="2" fill="#0f5a63"/><text x="60" y="47.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">L3, 57 mm</text><text x="60" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">3 trays</text><rect x="144" y="92.5" width="112" height="75.5" rx="2" fill="#b9b2ad"/><text x="200" y="135.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1715">78 mm</text><rect x="144" y="15.0" width="112" height="75.5" rx="2" fill="#0f5a63"/><text x="200" y="57.75" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">78 mm</text><text x="200" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">2 trays</text><rect x="284" y="15" width="112" height="153" rx="2" fill="#6b625d"/><text x="340" y="96.5" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">155 mm</text><text x="340" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">The well</text><line x1="0" x2="400" y1="170.5" y2="170.5" stroke="var(--ink)" stroke-width="2"/></svg></div></div>
-<div id="q2"><h3>How do I reach in with one arm and take out what I need?</h3><div><p class="take">Nothing I use a lot should be under something else.</p><p>Sunglasses and a bottle stand in the open well. Cards and pens sit in the insert at the top. USB cords, power banks, chargers and tickets go in L1 at the bottom, because I rarely take them out. The trays have finger grips, and they’re made to loosen after you lift them about 10 mm.</p></div></div>
-<div id="q3"><h3>How does the height of each tray limit what I can put in it?</h3><div><p class="take">About 50 mm is good for small, flat things. Tall things need the well.</p><p>Hand sanitizer goes in the well because it’s tall, and mints go in L3 because they’re small. That’s also why the well goes all the way down to the floor.</p></div></div>
-<div id="q4"><h3>What items should be stored vertically, and what should be stored horizontally?</h3><div><p class="take">Tall things stand up. Flat and long things lie down.</p><p>Sunglasses and bottles stand in the well, so they take up less floor. Cards and pens lie flat, so I can see them all at once.</p></div></div>
-<div id="q5"><h3>How do I maximize the space?</h3><div><p class="take">Follow the walls.</p><p>The box gets wider and longer toward the top. Straight-sided trays that fit the floor would lose about 0.7 liters.</p></div></div>
-<div id="q6"><h3>How do I save on filament?</h3><div><p class="take">Print less, and put holes in it.</p><p>The diamond pattern in the walls saves about 100 g. Test strips check the size before a full print. The full set is about 623 g.</p></div></div>
-</div></div>
+<details id="quests"><summary>Side quests: the joints, a short tray and a fresh start</summary>
+<section data-k="v11" id="s5"><h3>Locking the trays to the well</h3>
+<p class="take">It has to be snug, but still easy to take out.</p>
+<p>I wanted L1, L2 and L3 to connect to the well with dovetail joints too, so the whole thing stays put.</p>
+<blockquote><small>Me to Claude</small>If the trays lock into the well, L2 and L3 will be hard to take out. I want them snug so nothing rattles, but I still want to lift them out easily to get to what’s underneath.</blockquote>
+<p>It took three tries:</p>
+<div class="opts" id="joints"></div><p class="say" id="jsay" aria-live="polite"></p></section>
+<section data-k="v14short" id="shortl1"><h3>Wait, why is L1 so short?</h3>
+<p class="take">The 3D view showed a mistake that Claude’s checks missed.</p>
+<p>v14 is 155 mm tall and follows the angle of the walls. But L1 stopped way before the back.</p>
+<blockquote><small>Me to Claude</small>Why is L1 so short in the 3D view? The one I printed goes all the way to the back and fits the slope perfectly. Is there a mistake here?</blockquote>
+<p>There was. Claude only used the front half of my L1. It had checked that nothing overlapped, but not that there was a big empty space back there. So it made a new L1.</p>
+<div class="opts" id="fix"></div></section>
+<section data-k="v15" id="s9"><h3>Starting completely fresh</h3>
+<p class="take">I tried a whole new design but didn’t use it.</p>
+<p>I wanted to see if Claude would:</p>
+<ul><li>Come up with something new that I liked and could use.</li><li>Think outside the box.</li><li>Spot any blind spots I had.</li></ul>
+<p>So I asked how it would design this from scratch, for the three things I use most: sunglasses, credit cards and pens. That was v15. Try the slider.</p>
+<ul><li>A printed tray that slides, instead of the factory one.</li><li>Two bins under it, front and rear.</li></ul>
+<p class="pull">It felt like it was basically a deeper tray.</p>
+<p>The bins didn’t add much to the organization and could just be empty space. So I never printed it.</p></section>
+</details>
+</div>
+<div class="slot" id="slot2"></div></div>
 
 <div class="wide" id="learned"><h2>What I learned</h2>
 <p class="pull">It’s incredible how much Claude can help in the physical world, not just with programming.</p>
@@ -279,7 +273,7 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <p>These are the STL files for version 16. I measured a 2018 Prius, which is the same generation as 2016–2022. Print the <a href="https://halcykon.github.io/prius-console-story/stl/prius-v14-box-strip.stl" download>test strip</a> first to make sure your console is the same size as mine.</p>
 <ul class="dl"><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v16-leg-joint-test.stl" download>Leg joint test</a><span>Print this first, to check the leg joints.</span><span class="note">7 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v16-well.stl" download>Well</a><span>The tall front bin.</span><span class="note">119 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v16-legs.stl" download>Legs</a><span>Two halves that lock together. Newer than the ones in my photos.</span><span class="note">60 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v16-top-basket.stl" download>Top basket</a><span>Sits in the leg cups.</span><span class="note">170 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v16-divider-top.stl" download>Top divider</a><span>Marked T.</span><span class="note">8 g each</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v16-bottom-basket.stl" download>Bottom basket</a><span>Optional. Not in the photos above.</span><span class="note">107 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v16-divider-bottom.stl" download>Bottom divider</a><span>Marked B.</span><span class="note">7 g each</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v16-next-grip-test.stl" download>Next: grip test</a><span>Front of the new top basket, to try the grip and joints first.</span><span class="note">Not yet printed, 11 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v16-next-top-basket.stl" download>Next: top basket</a><span>Future iteration with the front grip and looser joints.</span><span class="note">Not yet printed, 166 g</span></li><li><a href="https://halcykon.github.io/prius-console-story/stl/prius-v14-tray-insert.stl" download>Tray insert</a><span>Cards and pens, inside the factory tray.</span><span class="note">Flat, no supports, 46 g</span></li></ul>
 <p class="note">Weights are estimates in PETG. Free to use and change under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The trays are a remix of <a href="https://www.printables.com/model/251780-4th-gen-prius-center-console-trays">NorMakes’ design</a>, so please credit them too.</p></div>
-<footer class="two extra"><div><h3>The diamond pattern saves about 100 g of filament</h3>
+<footer class="two extra"><div><h3>In version 14, the diamond pattern saved about 100 g of filament</h3>
 <p>With solid walls, the well and trays would be about 676 g. The pattern brings that down to about 577 g.</p>
 <div class="bars" id="bars"></div>
 <p class="note">The striped part is what the pattern saves. The well saves the most because it’s nearly all walls. The insert (46 g) doesn’t have the pattern, so it’s not here. These are estimates from the 3D models, in PETG.</p></div>
@@ -299,7 +293,7 @@ section .tags li{padding:0;border:0}.tags button{min-height:38px;padding:3px 12p
 <script>
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const CAP={now:['v14','A well, three trays and an insert'],v1:['v1','Three layers, each in two halves'],v2b:['2b','Well, L2, L3 and a frame'],v10:['v10','Three 48 mm layers and a well'],
+const CAP={now:['Version 16','A well, a top basket on legs and the insert'],build:['Version 16','Put together step by step'],v14full:['v14','A well, three trays and an insert'],v1:['v1','Three layers, each in two halves'],v2b:['2b','Well, L2, L3 and a frame'],v10:['v10','Three 48 mm layers and a well'],
 p1:['The drum','Prototype'],p2:['The bookshelf','Prototype'],p3:['The amphitheater','Prototype'],p4:['The peg forest','Prototype'],p5:['The gondolas','Prototype'],p6:['The toolbox','A later idea'],
 v11:['v11','Slots all the way up'],v12:['v12','Wide channels'],v13:['v13','Snug, then loose'],strip:['Second test strip','155 mm tall, as wide as the box'],
 v14short:['v14','With the short L1'],v14:['v14','With the new L1'],v15:['v15','Sliding tray over two bins'],box:['Inside the console','See-through: the real shape']};
@@ -331,8 +325,8 @@ addEventListener('scroll',mark,{passive:true});mark();
 
 /* 3D stage */
 let show=()=>{},cur='',hop=()=>{};
-const GO={well:'the well, standing up.',insert:'the insert, right at the top.',L1:'L1 at the bottom, because I rarely take ',L3:'L3, the top tray, because they’re small.',tall:'the well, because it’s tall.'};
-document.querySelector('.tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of document.querySelectorAll('.tags button'))x.setAttribute('aria-pressed',x==b);$('where').textContent=b.textContent+(/s$/.test(b.textContent)?' go in ':' goes in ')+GO[b.dataset.go]+(b.dataset.go=='L1'?(/s$/.test(b.textContent)?'them out.':'it out.'):'');hop(b.dataset.go=='tall'?'well':b.dataset.go)};
+const GO={well:'in the well, standing up.',insert:'in the insert, right at the top.',basket:'in the top basket.',floor:'at the bottom, under the basket, because it’s big.'};
+document.querySelector('.tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of document.querySelectorAll('.tags button'))x.setAttribute('aria-pressed',x==b);$('where').textContent=b.textContent+(/s$/.test(b.textContent)?' go ':' goes ')+GO[b.dataset.go];hop(b.dataset.go)};
 const chips=(id,list,say)=>{const el=$(id);el.innerHTML=list.map(([k,n])=>`<button id="b-${id}-${k}" data-k="${k}">${id=='protos'?`<img src="thumb-${k}.webp" width="480" height="360" alt="">`:''}${n}${/^p[12]$/.test(k)?'<small>Favorite</small>':''}</button>`).join('');
  const pick=k=>{el.closest('section').dataset.k=k;for(const b of el.children)b.setAttribute('aria-pressed',b.dataset.k==k);if(say)$(say).textContent=list.find(x=>x[0]==k)[2]};
  el.onclick=e=>{const k=e.target.dataset.k;if(k){pick(k);show(k)}};pick(list[0][0])};
@@ -359,13 +353,13 @@ const lenX=z=>341.3+.359*Math.min(z,123.8),pts=[],ring=z=>[[100,53-boxW(z)/2],[l
 for(const q of[lv[0],lv[2]])for(let i=0;i<4;i++)pts.push(q[i],q[(i+1)%4]);
 for(let j=0;j<2;j++)for(let i=0;i<4;i++)pts.push(lv[j][i],lv[j+1][i]);
 scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x1d1715})));
-const buf=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,UP={L1:.45,L2:1.05,L3:1.65,'Factory tray':.5,Insert:1.1,Frame:0},NOW={L1:.35,L2:.8,L3:1.25,'Factory tray':1.6,Insert:2.05},SHOW={L1:{L1:.1,L2:.75,L3:.95,'Factory tray':1.1,Insert:1.2},L3:{L3:.35,'Factory tray':.95,Insert:1.1}},made={};MODELS.now=[...MODELS.v14,...MODELS.now.slice(1)];
+const buf=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,UP={L1:.45,L2:1.05,L3:1.65,'Factory tray':.5,Insert:1.1,Frame:0},NOW={L1:.35,L2:.8,L3:1.25,'Top basket':.9,'Factory tray':1.6,Insert:2.05},SHOW={basket:{'Top basket':.8,'Factory tray':1.3,Insert:1.5}},made={};MODELS.v14full=[...MODELS.v14,...MODELS.now.slice(1)];MODELS.now=[...MODELS.v16,...MODELS.now.slice(1)];MODELS.build.splice(4,0,...MODELS.now.slice(-2).map(d=>({...d,s:4})));
 const make=k=>made[k]??=(()=>{const g=new THREE.Group();for(const d of MODELS[k]){let q=new THREE.BufferGeometry();
  q.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(new Int16Array(buf(d.v)),x=>x/20),3));q.setIndex(new THREE.BufferAttribute(new Uint16Array(buf(d.f)),1));
  q=q.toNonIndexed();q.computeVertexNormals();q.computeBoundingBox();const o=new THREE.Group();
  o.add(new THREE.Mesh(q,new THREE.MeshLambertMaterial({color:d.c,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));
  o.add(new THREE.LineSegments(new THREE.EdgesGeometry(q,35),new THREE.LineBasicMaterial({color:d.c=='#24211f'?0x8d8a86:0x1d1715,transparent:true,opacity:.45})));
- o.userData={n:d.n,c:q.boundingBox.getCenter(V(0,0,0)),b:q.boundingBox};g.add(o)}scene.add(g);return g})();
+ o.userData={s:d.s,n:d.n,c:q.boundingBox.getCenter(V(0,0,0)),b:q.boundingBox};g.add(o)}scene.add(g);return g})();
 {const g=new THREE.Group(),part=(n,rs,c,op,top)=>{const v=[],q=(a,b,c,d)=>v.push(a,b,c,a,c,d);
  for(let j=0;j<rs.length-1;j++)for(let i=0;i<4;i++)q(rs[j][i],rs[j][(i+1)%4],rs[j+1][(i+1)%4],rs[j+1][i]);if(top)q(...rs[rs.length-1]);q(...rs[0]);
  const m=new THREE.BufferGeometry().setFromPoints(v);m.computeVertexNormals();m.computeBoundingBox();const o=new THREE.Group();
@@ -387,25 +381,28 @@ const make=k=>made[k]??=(()=>{const g=new THREE.Group();for(const d of MODELS[k]
  scene.add(g);g.visible=false;made.p6=g}
 const toolbox=(g,sl,q)=>{const up=165*Math.min(1,sl/.4),e=Math.max(0,(sl-.4)/.6),w=e*e*(3-2*e),a0=Math.atan2(52,-26),a=a0+(Math.acos(42/Math.hypot(26,52))-a0)*w,dy=Math.hypot(26,52)*Math.cos(a)+26,dz=Math.hypot(26,52)*Math.sin(a)-52;
  for(const o of g.children){const{k,s,p}=o.userData;o.position.set(0,s*k*dy+(p?53+s*p:0),up+k*dz+q*90+(p?25+52*k:0));if(p)o.rotation.x=s>0?a:Math.PI-a}};
-const labels=[0,1,2,3,4,5].map(()=>{const l=document.createElement('span');l.className='lb';l.hidden=true;stage.append(l);return l});
+const labels=Array.from({length:24},(_,i)=>i).map(()=>{const l=document.createElement('span');l.className='lb';l.hidden=true;stage.append(l);return l});
 let play=0,t0=0,dirty=true,rest=false,hk='',h0=-1e9;
 hop=k=>{hk=k;h0=performance.now();dirty=true};
-const PLAY={v15:'Slide the tray',p1:'Roll the drum',p2:'Pull out a book',p6:'Open the toolbox'},word=k=>PLAY[k]||'Lift apart',
+const PLAY={v15:'Slide the tray',p1:'Roll the drum',p2:'Pull out a book',p6:'Open the toolbox',build:'Build it'},word=k=>PLAY[k]||'Lift apart',
  land=e=>e<.55?1-(e/.55)**2:.14*(1-((e-.775)/.225)**2),
  turn=(o,a,y,z)=>{const c=Math.cos(a),n=Math.sin(a);o.rotation.x=a;o.position.y=y-(y*c-z*n);o.position.z+=z-(y*n+z*c)};
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h);cam.aspect=w/h;fit()};
-const fit=()=>{const lift=PLAY[cur]?(cur=='p2'?.35:0):+$('t').value/100,tb=cur=='p6'?+$('t').value/100:0,tu=Math.min(1,tb/.35),c=V(243-20*tb,53,80+lift*(cur=='now'?75:45)+(innerWidth<=760?115:85)*tu),d=V(-.62,-.95,.72).normalize(),need=Math.max((350+130*tb)/cam.aspect*1.02,320+(innerWidth<=760?225:190)*tu)+lift*(cur=='now'?215:150);cam.position.copy(c).addScaledVector(d,need/2/Math.tan(14*Math.PI/180)+90);ctl.target.copy(c);cam.updateProjectionMatrix();ctl.update();dirty=true};
-show=k=>{if(k==cur)return;if(word(k)!=word(cur))$('t').value=0;cur=k;$('lift').firstElementChild.textContent=word(k);fit();$('cap').innerHTML=`${CAP[k][0]}<small>${CAP[k][1]}</small>`;$('lift').hidden=/^p[345]|strip|box/.test(k);$('lift').style.display=$('lift').hidden?'none':'';make(k);for(const q in made)made[q].visible=q==k;t0=still?-1e9:performance.now();dirty=true;rest=false;play=0;if(k=='p6'){if(still){$('t').value=100;fit()}else play=t0+900}};
+const fit=()=>{const lift=PLAY[cur]?(cur=='p2'?.35:0):+$('t').value/100,tb=cur=='p6'?+$('t').value/100:0,tu=Math.min(1,tb/.35),c=V(243-20*tb,53,80+(cur=='build'?35:0)+lift*(cur=='now'?75:45)+(innerWidth<=760?115:85)*tu),d=V(-.62,-.95,.72).normalize(),need=Math.max((350+130*tb)/cam.aspect*1.02,320+(innerWidth<=760?225:190)*tu)+(cur=='build'?70:0)+lift*(cur=='now'?215:150);cam.position.copy(c).addScaledVector(d,need/2/Math.tan(14*Math.PI/180)+90);ctl.target.copy(c);cam.updateProjectionMatrix();ctl.update();dirty=true};
+show=k=>{if(k==cur)return;if(word(k)!=word(cur))$('t').value=0;cur=k;$('lift').firstElementChild.textContent=word(k);fit();$('cap').innerHTML=`${CAP[k][0]}<small>${CAP[k][1]}</small>`;$('lift').hidden=/^p[345]|strip|box/.test(k);$('lift').style.display=$('lift').hidden?'none':'';make(k);for(const q in made)made[q].visible=q==k;t0=still?-1e9:performance.now();dirty=true;rest=false;play=0;if(k=='p6'||k=='build'){if(still){$('t').value=100;fit()}else{$('t').value=0;play=t0+900}}};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;show('build');play=0;$('t').value=100*(+b.dataset.s+1)/6;t0=-1e9;fit()};
 $('t').oninput=()=>{play=0;fit()};ctl.addEventListener('change',()=>dirty=true);
-const draw=now=>{requestAnimationFrame(draw);const a=(now-t0)/650,hh=still?0:Math.max(0,1-(now-h0)/1300),hs=hh?Math.sin(Math.PI*(1-hh))*(cur=='now'):0;if(!dirty&&!play&&rest&&!hh&&now-h0>1400)return;dirty=false;rest=a>1.9;const g=made[cur];if(!g)return;if(play&&now>play){const u=Math.min(1,(now-play)/3200);$('t').value=100*u;if(u==1)play=0;fit()}const v15=cur=='v15',sl=+$('t').value/100,lift=$('lift').hidden||PLAY[cur]?0:sl;
- g.children.forEach((o,i)=>{const e=Math.min(1,Math.max(0,a-i*.12)),q=e<1?land(e):0;o.position.x=v15&&!/bin/.test(o.userData.n)?120*sl:0;o.position.z=((cur=='now'?NOW:UP)[o.userData.n]||0)*lift*110+q*90+hs*(hk=='well'?(o.userData.n=='Well')*55:hk=='insert'?(o.userData.n=='Insert')*55:(SHOW[hk]?.[o.userData.n]||0)*(innerWidth<=760?42:70));
+const draw=now=>{requestAnimationFrame(draw);const a=(now-t0)/650,hh=still?0:Math.max(0,1-(now-h0)/1300),hs=hh?Math.sin(Math.PI*(1-hh))*(cur=='now'):0;if(!dirty&&!play&&rest&&!hh&&now-h0>1400)return;dirty=false;rest=a>1.9;const g=made[cur];if(!g)return;if(play&&now>play){const u=Math.min(1,(now-play)/(cur=='build'?9000:3200));$('t').value=100*u;if(u==1)play=0;fit()}const v15=cur=='v15',sl=+$('t').value/100,lift=$('lift').hidden||PLAY[cur]?0:sl;
+ g.children.forEach((o,i)=>{const e=Math.min(1,Math.max(0,a-i*.12)),q=e<1?land(e):0;o.position.x=v15&&!/bin/.test(o.userData.n)?120*sl:0;o.position.z=((/^(now|v14full)$/.test(cur)?NOW:UP)[o.userData.n]||0)*lift*110+q*90+hs*(hk=='well'?(o.userData.n=='Well')*55:hk=='insert'?(o.userData.n=='Insert')*55:(SHOW[hk]?.[o.userData.n]||0)*(innerWidth<=760?42:70));
   if(cur=='p1'&&i>0&&i<7)turn(o,sl*2*Math.PI,53,54);if(cur=='p2')o.position.z+=Math.max(0,1-Math.abs(sl*8-i-1))*85;});
+ if(cur=='build'){const at=sl*6;g.children.forEach(o=>{const k=o.userData.s,u=Math.min(1,Math.max(0,at-k));o.visible=u>0;o.position.z=(1-u)**2*110});
+  for(const b of $('steps').children)b.setAttribute('aria-pressed',+b.dataset.s==Math.ceil(at)-1)}
  if(cur=='p6')toolbox(g,sl,a<1?land(Math.max(0,a)):0);
  r.render(scene,cam);
- labels.forEach((l,i)=>{const o=g.children[i],n=o?.userData.n;l.hidden=!n||cur=='p6'&&(sl>.45&&sl<.8||o.userData.s==(sl<.6?1:-1));if(l.hidden)return;l.textContent=n;const b=o.userData.b,p=V(n=='Real shape'?b.max.x-14:n=='Pens'?b.max.x:n=='Cards'?b.min.x+12:o.userData.c.x,n=='Insert'?b.max.y-20:/^(Sung|Card|Pen)/.test(n)?o.userData.c.y:b.min.y,/^(Ins|Sung|Card|Pen)/.test(n)?b.max.z:o.userData.c.z);if(cur=='p6'&&sl>.6&&n=='L1'){p.y=b.max.y;p.z=b.max.z-14}p.add(o.position).project(cam);l.style.transform=`translate(${(p.x+1)/2*stage.clientWidth}px,${(1-p.y)/2*stage.clientHeight}px) translate(-50%,-50%)`})};
+ labels.forEach((l,i)=>{const o=g.children[i],n=o?.userData.n;l.hidden=!n||!o.visible||cur=='p6'&&(sl>.45&&sl<.8||o.userData.s==(sl<.6?1:-1));if(l.hidden)return;l.textContent=n;const b=o.userData.b,p=V(n=='Real shape'?b.max.x-14:n=='Pens'?b.max.x:n=='Cards'?b.min.x+12:o.userData.c.x,n=='Insert'?b.max.y-20:/^(Sung|Card|Pen)/.test(n)?o.userData.c.y:b.min.y,/^(Ins|Sung|Card|Pen)/.test(n)?b.max.z:o.userData.c.z);if(cur=='p6'&&sl>.6&&n=='L1'){p.y=b.max.y;p.z=b.max.z-14}p.add(o.position).project(cam);l.style.transform=`translate(${(p.x+1)/2*stage.clientWidth}px,${(1-p.y)/2*stage.clientHeight}px) translate(-50%,-50%)`})};
 new ResizeObserver(size).observe(stage);
-const secs=[...document.querySelectorAll('section')],near=()=>{const m=innerWidth<=760?innerHeight*.55:innerHeight*.5;show((secs.find(s=>{const b=s.getBoundingClientRect();return b.bottom>m})||secs[secs.length-1]).dataset.k)};
-addEventListener('scroll',near,{passive:true});addEventListener('resize',near);near();requestAnimationFrame(draw);
+const secs=[...document.querySelectorAll('section')],near=()=>{const m=innerWidth<=760?innerHeight*.55:innerHeight*.5;const vis=secs.filter(s=>s.getClientRects().length&&!(s.closest('details')&&!s.closest('details').open));show((vis.find(s=>s.getBoundingClientRect().bottom>m)||vis[vis.length-1]).dataset.k)};
+addEventListener('scroll',near,{passive:true});$('quests').addEventListener('toggle',near);addEventListener('resize',near);near();requestAnimationFrame(draw);
 }catch(e){console.error(e);$('cap').textContent='The 3D view needs WebGL, which this browser has turned off. You can still read the rest.';$('lift').hidden=true}
 }
 </script></body></html>
