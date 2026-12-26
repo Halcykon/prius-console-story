@@ -6,6 +6,10 @@ An interactive page about designing 3D printed trays for the storage box under t
 
 `index.html` is the page and `models.js` holds the 3D models. There is no build step.
 
+## Printer side trays
+
+`printer-trays/` is a second page about two brackets that hang printed trays on the side of a Bambu Lab P2S. See it here: https://halcykon.github.io/prius-console-story/printer-trays/
+
 ## Print files
 
 The STL files for the final design are in `stl/`. They are made for the 2016–2022 Prius. Print `prius-v14-box-strip.stl` first: every bar should touch both side walls of the console box. The files are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
