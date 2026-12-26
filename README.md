@@ -12,7 +12,7 @@ An interactive page about designing 3D printed trays for the storage box under t
 
 ## Print files
 
-The STL files for the final design are in `stl/`. They are made for the 2016–2022 Prius. Print `prius-v14-box-strip.stl` first: every bar should touch both side walls of the console box. The files are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The STL files for the final design (version 16) are in `stl/`, along with the version 14 trays. They are made for the 2016–2022 Prius. Print `prius-v14-box-strip.stl` first: every bar should touch both side walls of the console box. The files are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Credit
 
